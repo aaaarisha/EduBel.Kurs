@@ -51,5 +51,9 @@ dependencies {
     implementation("co.yml:ycharts:2.1.0")
     implementation(libs.lifecycle.livedata.ktx)
     implementation(libs.lifecycle.viewmodel.ktx)
+    // Retrofit 2 для сетевых запросов к нашему Ktor серверу
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    // Конвертер Gson (чтобы Android понимал JSON, который отдает сервер)
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
 
 }
