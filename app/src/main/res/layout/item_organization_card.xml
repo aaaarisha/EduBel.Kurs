@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="10dp"
+    android:layout_marginBottom="10dp"
+    app:cardBackgroundColor="#FFFFFF"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="0dp"
+    app:strokeColor="#E2E8F0"
+    app:strokeWidth="1dp">
+
+    <!-- Точный фигмовский внутренний отступ -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cvAvatarBg"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            app:cardBackgroundColor="#EFF6FF"
+            app:cardCornerRadius="8dp"
+            app:strokeWidth="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/tvAvatarText"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                tools:text="DA"
+                tools:textColor="#2563EB"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/tvOrgName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            tools:text="Digital Academy"
+            android:textColor="#0A1425"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toEndOf="@id/cvAvatarBg"
+            app:layout_constraintTop_toTopOf="@id/cvAvatarBg" />
+
+        <ImageView
+            android:id="@+id/btnEditOrg"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="@drawable/bg_circle_outline"
+            android:padding="8dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvOrgAddress"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            tools:text="Минск, пр. Независимости, 4"
+            android:textColor="#475569"
+            android:textSize="12sp"
+            app:layout_constraintStart_toStartOf="@id/tvOrgName"
+            app:layout_constraintTop_toBottomOf="@id/tvOrgName" />
+
+        <TextView
+            android:id="@+id/tvOrgAdmin"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            tools:text="Админ: Викторов Д. О."
+            android:textColor="#475569"
+            android:textSize="12sp"
+            app:layout_constraintStart_toStartOf="@id/tvOrgName"
+            app:layout_constraintTop_toBottomOf="@id/tvOrgAddress" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cvBadgeBg"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            app:cardBackgroundColor="#EFF6FF"
+            app:cardCornerRadius="6dp"
+            app:strokeWidth="0dp"
+            app:layout_constraintStart_toStartOf="@id/tvOrgName"
+            app:layout_constraintTop_toBottomOf="@id/tvOrgAdmin">
+
+            <TextView
+                android:id="@+id/tvBadgeText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="2dp"
+                tools:text="частная организация"
+                tools:textColor="#2563EB"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/tvParticipantsCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="1 240 участников"
+            android:textColor="#64748B"
+            android:textSize="11sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>
