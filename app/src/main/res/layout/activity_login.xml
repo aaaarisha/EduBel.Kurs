@@ -3,181 +3,207 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:background="#F8FAFC">
+    android:background="#F8F9FB"
+    android:fillViewport="true">
 
-    <!-- Вертикальный контейнер для всего содержимого -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="28dp">
 
-        <!-- Логотип и Название -->
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:layout_marginBottom="32dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <!-- Контейнер с синим фоном для логотипа -->
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_marginEnd="12dp"
-                app:cardBackgroundColor="#2563EB"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="0dp">
-
-                <!-- Заглушка для вектора логотипа -->
-                <ImageView
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/icon_graduation_cap"
-                    app:tint="#FFFFFF" />
-            </com.google.android.material.card.MaterialCardView>
+        <!-- Логотип платформы -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_marginTop="36dp"
+            android:layout_marginBottom="24dp"
+            app:cardBackgroundColor="#2563EB"
+            app:cardCornerRadius="22dp"
+            app:cardElevation="12dp"
+            app:strokeWidth="0dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="EduBel.Kurs"
-                android:textColor="#0F172A"
+                android:layout_gravity="center"
+                android:text="EB"
+                android:textColor="#FFFFFF"
                 android:textSize="20sp"
+                android:textStyle="bold" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Заголовок "С возвращением !" в два цвета -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="С возвращением"
+                android:textColor="#0A1425"
+                android:textSize="32sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=" !"
+                android:textColor="#2563EB"
+                android:textSize="32sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Заголовки экрана -->
+        <!-- Подзаголовок -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:text="Вход в систему"
-            android:textColor="#0F172A"
-            android:textSize="28sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:layout_marginBottom="32dp"
-            android:text="Авторизуйтесь, чтобы продолжить обучение"
-            android:textColor="#64748B"
+            android:text="Войдите, чтобы продолжить обучение"
+            android:textColor="#5A6B85"
             android:textSize="14sp" />
 
-        <!-- Поле: Электронная почта -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:text="Электронная почта"
-            android:textColor="#0F172A"
-            android:textSize="13sp"
-            android:textStyle="bold" />
-
-        <!-- Нативное поле ввода с иконкой и рамкой -->
-        <com.google.android.material.textfield.TextInputLayout
+        <!-- Основная карточка с формой входа -->
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="20dp"
-            app:boxBackgroundColor="#FFFFFF"
-            app:boxCornerRadiusBottomEnd="12dp"
-            app:boxCornerRadiusBottomStart="12dp"
-            app:boxCornerRadiusTopEnd="12dp"
-            app:boxCornerRadiusTopStart="12dp"
-            app:boxStrokeColor="#E2E8F0"
-            app:boxStrokeWidth="1dp"
-            app:hintEnabled="false"
-            app:startIconDrawable="@drawable/icon_mail"
-            app:startIconTint="#64748B">
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="8dp"
+            app:strokeWidth="0dp">
 
-            <com.google.android.material.textfield.TextInputEditText
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="yourname@domain.by"
-                android:inputType="textEmailAddress"
-                android:padding="16dp"
-                android:textColor="#0F172A"
-                android:textColorHint="#64748B"
-                android:textSize="15sp" />
-        </com.google.android.material.textfield.TextInputLayout>
+                android:orientation="vertical"
+                android:padding="24dp">
 
-        <!-- Поле: Пароль -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:text="Пароль"
-            android:textColor="#0F172A"
-            android:textSize="13sp"
-            android:textStyle="bold" />
+                <!-- Поле ввода: E-MAIL -->
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="20dp"
+                    android:hint="E-MAIL"
+                    app:boxCornerRadiusBottomEnd="20dp"
+                    app:boxCornerRadiusBottomStart="20dp"
+                    app:boxCornerRadiusTopEnd="20dp"
+                    app:boxCornerRadiusTopStart="20dp"
+                    app:boxStrokeColor="#E2E8F0"
+                    app:hintTextColor="#92A1B8"
+                    app:startIconDrawable="@drawable/icon_mail"
+                    app:startIconTint="#2563EB">
 
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            app:boxBackgroundColor="#FFFFFF"
-            app:boxCornerRadiusBottomEnd="12dp"
-            app:boxCornerRadiusBottomStart="12dp"
-            app:boxCornerRadiusTopEnd="12dp"
-            app:boxCornerRadiusTopStart="12dp"
-            app:boxStrokeColor="#E2E8F0"
-            app:boxStrokeWidth="1dp"
-            app:hintEnabled="false"
-            app:endIconMode="password_toggle"
-            app:endIconTint="#64748B"
-            app:startIconDrawable="@drawable/icon_lock"
-            app:startIconTint="#64748B">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textEmailAddress"
+                        android:padding="16dp"
+                        android:text="student@edubel.by"
+                        android:textColor="#0A1425"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="••••••••••••"
-                android:inputType="textPassword"
-                android:padding="16dp"
-                android:textColor="#0F172A"
-                android:textColorHint="#64748B"
-                android:textSize="15sp" />
-        </com.google.android.material.textfield.TextInputLayout>
+                <!-- Поле ввода: ПАРОЛЬ -->
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:hint="ПАРОЛЬ"
+                    app:boxCornerRadiusBottomEnd="20dp"
+                    app:boxCornerRadiusBottomStart="20dp"
+                    app:boxCornerRadiusTopEnd="20dp"
+                    app:boxCornerRadiusTopStart="20dp"
+                    app:boxStrokeColor="#2563EB"
+                    app:hintTextColor="#2563EB"
+                    app:endIconMode="password_toggle"
+                    app:endIconTint="#2563EB"
+                    app:startIconDrawable="@drawable/icon_lock"
+                    app:startIconTint="#2563EB">
 
-        <!-- Ссылка "Забыли пароль?" (прижата к правому краю) -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="end"
-            android:layout_marginBottom="32dp"
-            android:text="Забыли пароль?"
-            android:textColor="#2563EB"
-            android:textSize="13sp"
-            android:textStyle="bold" />
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPassword"
+                        android:padding="16dp"
+                        android:text="password123"
+                        android:textColor="#0A1425"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Пустое пространство, которое выталкивает нижние элементы к низу экрана на длинных устройствах -->
+                <!-- Блок "Запомнить меня" и "Забыли пароль" -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="24dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <!-- Нативный чекбокс -->
+                    <com.google.android.material.checkbox.MaterialCheckBox
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minWidth="48dp"
+                        android:minHeight="48dp"
+                        app:buttonTint="#2563EB" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:text="Запомнить"
+                        android:textColor="#5A6B85"
+                        android:textSize="13sp" />
+
+                    <!-- Распорка, чтобы отодвинуть следующий элемент вправо -->
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Забыли пароль?"
+                        android:textColor="#2563EB"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Кнопка "Войти в аккаунт" -->
+                <com.google.android.material.button.MaterialButton
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:text="Войти в аккаунт"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="#2563EB"
+                    app:cornerRadius="20dp"
+                    app:elevation="8dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Пустое пространство, которое выталкивает регистрацию к низу экрана на длинных устройствах -->
         <View
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1" />
 
-        <!-- Кнопка "Войти" -->
-        <com.google.android.material.button.MaterialButton
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginBottom="16dp"
-            android:text="Войти"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            app:backgroundTint="#2563EB"
-            app:cornerRadius="12dp" />
-
         <!-- Переход к регистрации -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
+            android:layout_marginTop="32dp"
             android:layout_marginBottom="16dp"
+            android:gravity="center"
             android:orientation="horizontal">
 
             <TextView
@@ -185,16 +211,17 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="6dp"
                 android:text="Нет аккаунта?"
-                android:textColor="#64748B"
-                android:textSize="14sp" />
+                android:textColor="#5A6B85"
+                android:textSize="13sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Регистрация"
                 android:textColor="#2563EB"
-                android:textSize="14sp"
+                android:textSize="13sp"
                 android:textStyle="bold" />
         </LinearLayout>
+
     </LinearLayout>
 </ScrollView>
