@@ -98,6 +98,7 @@
                     app:startIconTint="#2563EB">
 
                     <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etEmail"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:inputType="textEmailAddress"
@@ -127,6 +128,7 @@
                     app:startIconTint="#2563EB">
 
                     <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etPassword"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:inputType="textPassword"
@@ -161,7 +163,6 @@
                         android:textColor="#5A6B85"
                         android:textSize="13sp" />
 
-                    <!-- Распорка, чтобы отодвинуть следующий элемент вправо -->
                     <View
                         android:layout_width="0dp"
                         android:layout_height="0dp"
@@ -178,6 +179,7 @@
 
                 <!-- Кнопка "Войти в аккаунт" -->
                 <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnLogin"
                     android:layout_width="match_parent"
                     android:layout_height="60dp"
                     android:text="Войти в аккаунт"
@@ -191,7 +193,6 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Пустое пространство, которое выталкивает регистрацию к низу экрана на длинных устройствах -->
         <View
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -215,6 +216,7 @@
                 android:textSize="13sp" />
 
             <TextView
+                android:id="@+id/tvGoToRegistration"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Регистрация"
