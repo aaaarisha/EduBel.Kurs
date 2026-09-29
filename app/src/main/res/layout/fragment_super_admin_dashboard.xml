@@ -188,7 +188,7 @@
         <!-- График 1: Количество организаций -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
-            android:layout_height="175dp"
+            android:layout_height="185dp"
             android:layout_marginTop="16dp"
             app:cardBackgroundColor="#FFFFFF"
             app:cardCornerRadius="24dp"
@@ -196,47 +196,62 @@
             app:strokeColor="#E2E8F0"
             app:strokeWidth="1dp">
 
-            <RelativeLayout
+            <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:padding="20dp">
+                android:paddingTop="20dp"
+                android:paddingBottom="16dp"> <!-- Добавлен отступ снизу -->
 
+                <!-- Заголовок -->
                 <TextView
                     android:id="@+id/tvOrgTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
                     android:text="Количество организаций"
                     android:textColor="#64748B"
-                    android:textSize="12sp" />
+                    android:textSize="12sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
 
+                <!-- Цифра 28 -->
                 <TextView
                     android:id="@+id/tvOrgNumber"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_below="@id/tvOrgTitle"
+                    android:layout_marginStart="20dp"
                     android:layout_marginTop="4dp"
                     android:text="28"
                     android:textColor="#000000"
                     android:textSize="32sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvOrgTitle" />
 
+                <!-- Текст +5 за месяц -->
                 <TextView
+                    android:id="@+id/tvOrgGrowth"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_below="@id/tvOrgNumber"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginStart="20dp"
                     android:text="+5 за месяц"
                     android:textColor="#22C55E"
                     android:textSize="11sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvOrgNumber" />
 
+                <!-- Бейдж "Месяц" -->
                 <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/badgeMonth"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
+                    android:layout_marginEnd="20dp"
                     app:cardBackgroundColor="#EFF6FF"
                     app:cardCornerRadius="12dp"
-                    app:strokeWidth="0dp">
+                    app:strokeWidth="0dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -253,22 +268,67 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="70dp"
-                    android:layout_alignParentBottom="true"
-                    android:orientation="horizontal"
+                    android:layout_marginHorizontal="24dp"
+                    android:layout_marginTop="1dp"
                     android:gravity="bottom"
-                    android:layout_marginHorizontal="4dp"
-                    android:weightSum="7">
+                    android:orientation="horizontal"
+                    android:weightSum="7"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvOrgGrowth">
 
-                    <!-- Столбцы (Имитация графика) -->
-                    <View android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/bg_bar_inactive" />
-                    <View android:layout_width="0dp" android:layout_height="50dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/bg_bar_inactive" />
-                    <View android:layout_width="0dp" android:layout_height="30dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/bg_bar_inactive" />
-                    <View android:layout_width="0dp" android:layout_height="60dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/bg_bar_active" />
-                    <View android:layout_width="0dp" android:layout_height="45dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/bg_bar_inactive" />
-                    <View android:layout_width="0dp" android:layout_height="70dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/bg_bar_active" />
-                    <View android:layout_width="0dp" android:layout_height="55dp" android:layout_weight="1" android:background="@drawable/bg_bar_inactive" />
+                    <!-- Измененная форма: более тонкие столбцы (marginEnd="12dp") и новая динамика высот -->
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="35dp"
+                        android:layout_marginEnd="12dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_bar_inactive" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="55dp"
+                        android:layout_marginEnd="12dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_bar_inactive" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="25dp"
+                        android:layout_marginEnd="12dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_bar_inactive" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="65dp"
+                        android:layout_marginEnd="12dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_bar_active" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="12dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_bar_inactive" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="70dp"
+                        android:layout_marginEnd="12dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_bar_active" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="45dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_bar_inactive" />
                 </LinearLayout>
-            </RelativeLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
         </com.google.android.material.card.MaterialCardView>
 
         <!-- График 2: Нагрузка системы -->
@@ -298,6 +358,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/textView"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_below="@id/tvLoadTitle"
@@ -330,8 +391,14 @@
                     android:id="@+id/chartSystemLoad"
                     android:layout_width="match_parent"
                     android:layout_height="75dp"
+                    android:layout_below="@+id/textView"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentEnd="true"
                     android:layout_alignParentBottom="true"
-                    android:layout_marginHorizontal="-12dp" />
+                    android:layout_marginHorizontal="-12dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="21dp"
+                    android:layout_marginEnd="20dp" />
 
             </RelativeLayout>
         </com.google.android.material.card.MaterialCardView>
