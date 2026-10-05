@@ -93,7 +93,8 @@
                     app:boxCornerRadiusTopEnd="20dp"
                     app:boxCornerRadiusTopStart="20dp"
                     app:boxStrokeColor="#E2E8F0"
-                    app:hintTextColor="#92A1B8"
+                    android:textColorHint="#94A3B8"
+                    app:hintTextColor="#2563EB"
                     app:startIconDrawable="@drawable/icon_mail"
                     app:startIconTint="#2563EB">
 
@@ -121,6 +122,7 @@
                     app:boxCornerRadiusTopEnd="20dp"
                     app:boxCornerRadiusTopStart="20dp"
                     app:boxStrokeColor="#2563EB"
+                    android:textColorHint="#94A3B8"
                     app:hintTextColor="#2563EB"
                     app:endIconMode="password_toggle"
                     app:endIconTint="#2563EB"

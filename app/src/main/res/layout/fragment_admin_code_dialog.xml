@@ -6,7 +6,9 @@
     android:layout_height="wrap_content"
     android:background="@drawable/bg_bottom_sheet_rounded"
     android:orientation="vertical"
-    android:padding="28dp">
+    android:paddingHorizontal="28dp"
+    android:paddingTop="28dp"
+    android:paddingBottom="56dp"> <!-- Вот здесь мы увеличили отступ снизу -->
 
     <!-- Ползунок для смахивания -->
     <View
@@ -42,15 +44,41 @@
         android:textSize="22sp"
         android:textStyle="bold" />
 
-    <!-- Обновленный текст-описание -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="32dp"
-        android:lineSpacingExtra="4dp"
-        android:text="Ваша заявка будет отправлена системному администратору на рассмотрение. После одобрения права обновятся автоматически."
+        android:layout_marginBottom="24dp"
+        android:text="Инвайт-код выдаёт супер-администратор организации."
         android:textColor="#5A6B85"
         android:textSize="13sp" />
+
+    <!-- Поле ввода кода -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        app:boxBackgroundColor="#FFFFFF"
+        app:boxCornerRadiusBottomEnd="20dp"
+        app:boxCornerRadiusBottomStart="20dp"
+        app:boxCornerRadiusTopEnd="20dp"
+        app:boxCornerRadiusTopStart="20dp"
+        app:boxStrokeColor="#2563EB"
+        app:boxStrokeWidth="1dp"
+        app:hintEnabled="false">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etInviteCode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="EDU- ••••"
+            android:inputType="textCapCharacters"
+            android:letterSpacing="0.2"
+            android:padding="18dp"
+            android:textColor="#0A1425"
+            android:textColorHint="#92A1B8"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+    </com.google.android.material.textfield.TextInputLayout>
 
     <!-- Кнопки -->
     <LinearLayout
@@ -59,7 +87,6 @@
         android:orientation="horizontal"
         android:weightSum="2">
 
-        <!-- Белая кнопка отмены -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCancel"
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
@@ -76,14 +103,13 @@
             app:strokeColor="#E2E8F0"
             app:strokeWidth="1dp" />
 
-        <!-- Переименованная синяя кнопка -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSubmitRequest"
             android:layout_width="0dp"
             android:layout_height="57dp"
             android:layout_marginStart="6dp"
             android:layout_weight="1"
-            android:text="Отправить заявку"
+            android:text="Запросить"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
             android:textSize="14sp"

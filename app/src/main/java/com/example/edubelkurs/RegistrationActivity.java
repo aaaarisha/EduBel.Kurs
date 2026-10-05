@@ -1,24 +1,39 @@
 package com.example.edubelkurs;
 
 import android.os.Bundle;
-
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.Fragment;
+import com.example.edubelkurs.models.RegisterRequest;
 
 public class RegistrationActivity extends AppCompatActivity {
+
+    // Глобальная "коробка" для хранения данных между шагами
+    public RegisterRequest registrationData = new RegisterRequest();
+    public String userPosition = "";
+    public String userFirstName = "";
+    public String userLastName = "";
+    public String userPatronymic = "";
+    public String userEmail = "";
+    public String userPassword = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_registration);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+
+        // При запуске сразу накладываем первый шаг регистрации
+        if (savedInstanceState == null) {
+            loadFragment(new RegistrationStepFirstFragment());
+        }
+    }
+
+    // Универсальный метод для наложения/смены фрагментов
+    public void loadFragment(Fragment fragment) {
+        getSupportFragmentManager()
+                .beginTransaction()
+                .setCustomAnimations(android.R.anim.fade_in, android.R.anim.fade_out, android.R.anim.fade_in, android.R.anim.fade_out)
+                .replace(R.id.fragmentContainer, fragment)
+                .addToBackStack(null) // Добавляем в стек, чтобы системная кнопка "Назад" возвращала на прошлый шаг
+                .commit();
     }
 }

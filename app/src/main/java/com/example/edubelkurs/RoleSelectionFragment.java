@@ -1,64 +1,118 @@
 package com.example.edubelkurs;
 
 import android.os.Bundle;
-
-import androidx.fragment.app.Fragment;
-
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import com.example.edubelkurs.network.ApiClient;
+import com.example.edubelkurs.network.EduBelApi;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.card.MaterialCardView;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link RoleSelectionFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
 public class RoleSelectionFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
+    private String selectedRole = "student"; // Роль по умолчанию
 
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
-
-    public RoleSelectionFragment() {
-        // Required empty public constructor
-    }
-
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment RoleSelectionFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static RoleSelectionFragment newInstance(String param1, String param2) {
-        RoleSelectionFragment fragment = new RoleSelectionFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
-    }
-
+    @Nullable
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
-        }
-    }
-
-    @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         return inflater.inflate(R.layout.fragment_role_selection, container, false);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        // Находим карточки
+        MaterialCardView cardStudent = view.findViewById(R.id.cardStudent);
+        MaterialCardView cardTeacher = view.findViewById(R.id.cardTeacher);
+        MaterialCardView cardAdmin = view.findViewById(R.id.cardAdmin);
+
+        // Находим кнопки
+        MaterialButton btnContinue = view.findViewById(R.id.btnContinue);
+        MaterialCardView btnBack = view.findViewById(R.id.btnBack);
+
+        // === 1. ЛОГИКА ПРОВЕРКИ ДОЛЖНОСТИ И СКРЫТИЯ КАРТОЧЕК ===
+        String position = "";
+        if (getActivity() instanceof RegistrationActivity) {
+            RegistrationActivity activity = (RegistrationActivity) getActivity();
+
+            // Если ты сохранил должность в отдельную переменную активности:
+            if (activity.userPosition != null) {
+                position = activity.userPosition.toLowerCase();
+            }
+            // (Если должность уже лежит внутри registrationData, используй это)
+            // else if (activity.registrationData.position != null) {
+            //     position = activity.registrationData.position.toLowerCase();
+            // }
+        }
+
+        if (position.contains("админ") || position.contains("администратор") || position.contains("глобальный")) {
+            // Оставляем только запрос прав
+            cardStudent.setVisibility(View.GONE);
+            cardTeacher.setVisibility(View.GONE);
+            cardAdmin.setVisibility(View.VISIBLE);
+            selectedRole = "admin"; // Сразу ставим админа, так как другие скрыты
+        } else {
+            // Оставляем Студента и Преподавателя
+            cardStudent.setVisibility(View.VISIBLE);
+            cardTeacher.setVisibility(View.VISIBLE);
+            cardAdmin.setVisibility(View.GONE);
+            selectedRole = "student"; // По умолчанию для остальных
+        }
+
+        // === 2. ОБРАБОТКА КЛИКОВ ПО КАРТОЧКАМ ===
+        cardStudent.setOnClickListener(v -> selectedRole = "student");
+        cardTeacher.setOnClickListener(v -> selectedRole = "teacher");
+        cardAdmin.setOnClickListener(v -> selectedRole = "admin");
+
+        // === 3. ОБРАБОТКА КНОПКИ "ПРОДОЛЖИТЬ" ===
+        btnContinue.setOnClickListener(v -> {
+            RegistrationActivity activity = (RegistrationActivity) getActivity();
+            if (activity != null) {
+                // Записываем выбранную роль
+                activity.registrationData.requestedRole = selectedRole;
+
+                if (selectedRole.equals("admin")) {
+                    // Если выбран админ — открываем модальное окно для подтягивания кода!
+                    AdminCodeDialog dialog = new AdminCodeDialog();
+                    dialog.show(getParentFragmentManager(), "AdminCodeDialog");
+                } else {
+                    // Если студент или препод — отправляем данные на сервер и завершаем регистрацию
+                    EduBelApi api = ApiClient.getClient().create(EduBelApi.class);
+                    api.registerUser(activity.registrationData).enqueue(new Callback<Object>() {
+                        @Override
+                        public void onResponse(Call<Object> call, Response<Object> response) {
+                            if (response.isSuccessful()) {
+                                Toast.makeText(getContext(), "Успешная регистрация!", Toast.LENGTH_SHORT).show();
+                                activity.finish(); // Закрываем экран регистрации
+                            } else {
+                                Toast.makeText(getContext(), "Ошибка регистрации", Toast.LENGTH_SHORT).show();
+                            }
+                        }
+
+                        @Override
+                        public void onFailure(Call<Object> call, Throwable t) {
+                            Toast.makeText(getContext(), "Сетевая ошибка: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                }
+            }
+        });
+
+        // === 4. КНОПКА "НАЗАД" ===
+        btnBack.setOnClickListener(v -> {
+            if (getActivity() != null) {
+                // Откатываем именно фрагмент, а не закрываем активность
+                getActivity().getSupportFragmentManager().popBackStack();
+            }
+        });
     }
 }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Полупрозрачный белый фон (CC = 80% непрозрачности) -->
+    <solid android:color="#CCFFFFFF" />
+
+    <!-- Темная окантовка в цвет основного текста твоего приложения -->
+    <stroke
+        android:width="1dp"
+        android:color="#0A1425" />
+
+    <!-- Закругление краев выпадающего списка -->
+    <corners android:radius="16dp" />
+</shape>

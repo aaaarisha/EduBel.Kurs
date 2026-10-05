@@ -104,7 +104,7 @@
                 android:background="@drawable/bg_progress_inactive" />
         </LinearLayout>
 
-        <!-- ТЕЛЕФОН и ОБЛАСТЬ в один ряд (Отдельные карточки) -->
+        <!-- ТЕЛЕФОН и ГОРОД в один ряд -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -118,6 +118,8 @@
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
                 android:hint="ТЕЛЕФОН"
+                android:textColorHint="#94A3B8"
+                app:hintTextColor="#2563EB"
                 app:boxBackgroundColor="#FFFFFF"
                 app:boxCornerRadiusBottomEnd="16dp"
                 app:boxCornerRadiusBottomStart="16dp"
@@ -126,6 +128,7 @@
                 app:boxStrokeColor="#E2E8F0">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etRegPhone"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="phone"
@@ -135,13 +138,16 @@
                     android:textStyle="bold" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <!-- ГОРОД перемещен сюда -->
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
-                android:hint="ОБЛАСТЬ"
+                android:hint="ГОРОД"
+                android:textColorHint="#94A3B8"
+                app:hintTextColor="#2563EB"
                 app:boxBackgroundColor="#FFFFFF"
                 app:boxCornerRadiusBottomEnd="16dp"
                 app:boxCornerRadiusBottomStart="16dp"
@@ -150,23 +156,26 @@
                 app:boxStrokeColor="#E2E8F0">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etRegCity"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="text"
-                    android:text="Минская"
+                    android:text="Минск"
                     android:textColor="#0A1425"
                     android:textSize="15sp"
                     android:textStyle="bold" />
             </com.google.android.material.textfield.TextInputLayout>
         </LinearLayout>
 
-        <!-- ГОРОД -->
+        <!-- ОБЛАСТЬ вынесена на всю ширину (С выпадающим списком) -->
         <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="ГОРОД"
+            android:hint="ОБЛАСТЬ"
+            android:textColorHint="#94A3B8"
+            app:hintTextColor="#2563EB"
             app:boxBackgroundColor="#FFFFFF"
             app:boxCornerRadiusBottomEnd="16dp"
             app:boxCornerRadiusBottomStart="16dp"
@@ -174,39 +183,22 @@
             app:boxCornerRadiusTopStart="16dp"
             app:boxStrokeColor="#E2E8F0">
 
-            <com.google.android.material.textfield.TextInputEditText
+            <AutoCompleteTextView
+                android:id="@+id/etRegRegion"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="text"
-                android:text="Минск"
+                android:inputType="none"
+                android:paddingHorizontal="16dp"
+                android:paddingTop="26dp"
+                android:paddingBottom="10dp"
                 android:textColor="#0A1425"
                 android:textSize="15sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:popupBackground="@drawable/bg_glass_dropdown"
+                tools:ignore="SpeakableTextPresentCheck"
+                android:dropDownSelector="@android:color/transparent"/>
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- ОРГАНИЗАЦИЯ -->
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:hint="ОРГАНИЗАЦИЯ"
-            app:boxBackgroundColor="#FFFFFF"
-            app:boxCornerRadiusBottomEnd="16dp"
-            app:boxCornerRadiusBottomStart="16dp"
-            app:boxCornerRadiusTopEnd="16dp"
-            app:boxCornerRadiusTopStart="16dp"
-            app:boxStrokeColor="#E2E8F0">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="text"
-                android:text="Название организации"
-                android:textColor="#0A1425"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-        </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Пружина -->
         <View

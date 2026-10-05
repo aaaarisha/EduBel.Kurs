@@ -41,7 +41,7 @@
                 tools:text="ОТ" />
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Текстовый блок: ФИО, Email -->
+        <!-- Текстовый блок: ФИО, Должность, Email -->
         <LinearLayout
             android:id="@+id/layoutUserInfo"
             android:layout_width="0dp"
@@ -59,15 +59,26 @@
                 android:textColor="#0F172A"
                 android:textSize="16sp"
                 android:textStyle="bold"
-                tools:text="Олег Витальевич Тиньков" />
+                tools:text="Олег Тиньков" />
 
+            <!-- Новое поле: Должность -->
+            <TextView
+                android:id="@+id/tvUserPosition"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="#475569"
+                android:textSize="13sp"
+                tools:text="Должность: Учредитель" />
+
+            <!-- Обновленный Email (Светлее и мельче) -->
             <TextView
                 android:id="@+id/tvUserEmail"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:textColor="#64748B"
-                android:textSize="13sp"
+                android:textColor="#94A3B8"
+                android:textSize="12sp"
                 tools:text="level2@edubel.by" />
 
             <!-- Цветной бейдж роли-запроса -->
@@ -89,7 +100,7 @@
                     android:paddingHorizontal="8dp"
                     android:paddingVertical="4dp"
                     android:textColor="#9333EA"
-                    android:textSize="11sp"
+                    android:textSize="10sp"
                     android:textStyle="bold"
                     tools:text="Запрос: GLOBAL ADMIN" />
             </com.google.android.material.card.MaterialCardView>
@@ -111,8 +122,8 @@
                 style="?attr/materialButtonOutlinedStyle"
                 android:layout_width="0dp"
                 android:layout_height="48dp"
-                android:layout_marginEnd="8dp"
-                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="0.95"
                 android:text="Отклонить"
                 android:textAllCaps="false"
                 android:textColor="#475569"
@@ -120,16 +131,19 @@
                 app:cornerRadius="16dp"
                 app:strokeColor="#E2E8F0" />
 
+            <!-- Обновленная кнопка "Отправить инвайт-код" -->
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnApprove"
+                android:id="@+id/btnSendInvite"
                 android:layout_width="0dp"
                 android:layout_height="48dp"
-                android:layout_marginStart="8dp"
-                android:layout_weight="1"
-                android:text="Одобрить"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1.05"
+                android:paddingHorizontal="4dp"
+                android:text="Отправить инвайт-код"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
-                android:textSize="14sp"
+                android:textSize="12sp"
+                android:textStyle="bold"
                 app:backgroundTint="#2563EB"
                 app:cornerRadius="16dp" />
         </LinearLayout>
