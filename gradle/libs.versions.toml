@@ -13,7 +13,8 @@ mpandroidchart = "v3.1.0"
 realtimeblurview = "1.2.1"
 recyclerview = "1.4.0"
 fragment = "1.9.0"
-rxjava = "4.0.0-alpha-21"
+rxjava = "3.1.8"
+rxandroid = "3.0.2"
 
 [libraries]
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -30,7 +31,8 @@ mpandroidchart = { module = "com.github.PhilJay:MPAndroidChart", version.ref = "
 realtimeblurview = { module = "com.github.mmin18:realtimeblurview", version.ref = "realtimeblurview" }
 recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerview" }
 fragment = { group = "androidx.fragment", name = "fragment", version.ref = "fragment" }
-rxjava = { module = "io.reactivex.rxjava4:rxjava", version.ref = "rxjava" }
+rxjava = { module = "io.reactivex.rxjava3:rxjava", version.ref = "rxjava" }
+rxandroid = { module = "io.reactivex.rxjava3:rxandroid", version.ref = "rxandroid" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

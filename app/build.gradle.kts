@@ -46,6 +46,7 @@ dependencies {
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
     implementation(libs.rxjava)
+    implementation(libs.rxandroid)
     implementation(libs.mpandroidchart)
     implementation(libs.lottie)
     implementation(libs.lifecycle.livedata.ktx)

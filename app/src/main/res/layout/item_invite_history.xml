@@ -1,101 +1,101 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp"
-    app:cardBackgroundColor="#FFFFFF"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="0dp"
-    app:strokeColor="#E2E8F0"
-    app:strokeWidth="1dp">
-
-    <LinearLayout
+    <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:layout_marginBottom="12dp"
+        app:cardBackgroundColor="#FFFFFF"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="0dp"
+        app:strokeColor="#E2E8F0"
+        app:strokeWidth="1dp">
 
-        <!-- Строка с Кодом и Статусом -->
-        <RelativeLayout
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-            <TextView
-                android:id="@+id/tvCode"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:layout_centerVertical="true"
-                android:letterSpacing="0.15"
-                tools:text="EDUBEL-CODE-500"
-                android:textColor="#2563EB"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+            <!-- Строка с Кодом и Статусом -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
 
-            <!-- Фон бейджа (меняется программно: #DCFCE7 для активных, #F1F5F9 для использованных) -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardBadge"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
-                app:cardBackgroundColor="#F1F5F9"
-                app:cardCornerRadius="6dp"
-                app:cardElevation="0dp"
-                app:strokeWidth="0dp">
-
-                <!-- Текст бейджа (меняется программно: #16A34A для активных, #64748B для использованных) -->
                 <TextView
-                    android:id="@+id/tvBadgeText"
+                    android:id="@+id/tvCode"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingHorizontal="6dp"
-                    android:paddingVertical="4dp"
-                    tools:text="ИСПОЛЬЗОВАН"
-                    android:textColor="#64748B"
-                    android:textSize="9sp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:letterSpacing="0.15"
+                    tools:text="EDUBEL-CODE-500"
+                    android:textColor="#2563EB"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
-            </com.google.android.material.card.MaterialCardView>
-        </RelativeLayout>
 
-        <!-- Внутренний разделитель -->
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="12dp"
-            android:layout_marginBottom="12dp"
-            android:background="#F1F5F9" />
+                <!-- Фон бейджа (меняется программно: #DCFCE7 для активных, #F1F5F9 для использованных) -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    app:cardBackgroundColor="#F1F5F9"
+                    app:cardCornerRadius="6dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
 
-        <!-- Информация: Отправитель -->
-        <TextView
-            android:id="@+id/tvSender"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            tools:text="Отправитель:  Сергей Домнич"
-            android:textColor="#475569"
-            android:textSize="11sp" />
+                    <!-- Текст бейджа (меняется программно: #16A34A для активных, #64748B для использованных) -->
+                    <TextView
+                        android:id="@+id/tvBadgeText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingHorizontal="6dp"
+                        android:paddingVertical="4dp"
+                        tools:text="ИСПОЛЬЗОВАН"
+                        android:textColor="#64748B"
+                        android:textSize="9sp"
+                        android:textStyle="bold" />
+                </com.google.android.material.card.MaterialCardView>
+            </RelativeLayout>
 
-        <!-- Информация: Получатель -->
-        <TextView
-            android:id="@+id/tvRecipient"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            tools:text="Получатель:   Ковалёва Алеся"
-            android:textColor="#0F172A"
-            android:textSize="11sp" />
+            <!-- Внутренний разделитель -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="12dp"
+                android:background="#F1F5F9" />
 
-        <!-- Информация: Дата -->
-        <TextView
-            android:id="@+id/tvDate"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            tools:text="Создан: 30 сент 2026, 11:41"
-            android:textColor="#94A3B8"
-            android:textSize="10sp" />
+            <!-- Информация: Отправитель -->
+            <TextView
+                android:id="@+id/tvSender"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                tools:text="Отправитель:  Сергей Домнич"
+                android:textColor="#475569"
+                android:textSize="11sp" />
 
-    </LinearLayout>
-</com.google.android.material.card.MaterialCardView>
+            <!-- Информация: Получатель -->
+            <TextView
+                android:id="@+id/tvRecipient"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                tools:text="Получатель:   Ковалёва Алеся"
+                android:textColor="#0F172A"
+                android:textSize="11sp" />
+
+            <!-- Информация: Дата -->
+            <TextView
+                android:id="@+id/tvDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                tools:text="Создан: 30 сент 2026, 11:41"
+                android:textColor="#94A3B8"
+                android:textSize="10sp" />
+
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>

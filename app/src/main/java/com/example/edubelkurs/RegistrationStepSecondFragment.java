@@ -74,54 +74,47 @@ public class RegistrationStepSecondFragment extends Fragment {
                 etPhone.setError("Введите корректный номер (минимум 9 цифр)");
                 isValid = false;
             }
-
             if (region.isEmpty()) {
                 etRegion.setError("Выберите область");
                 isValid = false;
             }
-
             if (city.isEmpty()) {
                 etCity.setError("Укажите город");
                 isValid = false;
             }
 
-            // 4. Если всё четко — собираем объект и отправляем на бэкенд
+            // 4. ПРОСТО СОХРАНЯЕМ И ИДЕМ НА 3 ШАГ (БЕЗ ОТПРАВКИ НА СЕРВЕР)
+            // 4. СОХРАНЯЕМ В БД И ИДЕМ НА 3 ШАГ
             if (isValid) {
                 RegistrationActivity activity = (RegistrationActivity) getActivity();
                 if (activity != null && activity.registrationData != null) {
-
-                    // Дописываем контакты в общую коробку
                     activity.registrationData.phone = phone;
                     activity.registrationData.region = region;
                     activity.registrationData.city = city;
 
-                    // Блокируем кнопку на время загрузки
                     btnNext.setEnabled(false);
                     btnNext.setText("Отправка...");
 
-                    // === ОТПРАВЛЯЕМ POST-ЗАПРОС НА KTOR ===
                     EduBelApi api = ApiClient.getClient().create(EduBelApi.class);
                     api.registerUser(activity.registrationData).enqueue(new Callback<Object>() {
                         @Override
                         public void onResponse(Call<Object> call, Response<Object> response) {
-                            // Возвращаем кнопку в исходное состояние
                             btnNext.setEnabled(true);
                             btnNext.setText("Далее");
+                            if (response.isSuccessful() && response.body() != null) {
+                                // Достаем сгенерированный ID и сохраняем его в Activity (понадобится для отправки заявки)
+                                java.util.Map<String, String> map = (java.util.Map<String, String>) response.body();
+                                activity.userId = map.get("userId"); // Важно: добавь public String userId = ""; в RegistrationActivity!
 
-                            if (response.isSuccessful()) {
-                                // Юзер успешно создан в БД (роль по умолчанию 'user')
                                 Toast.makeText(getContext(), "Аккаунт успешно создан!", Toast.LENGTH_SHORT).show();
-                                // Перелистываем на Шаг 3 (выбор роли)
                                 activity.loadFragment(new RoleSelectionFragment());
                             } else {
-                                // Ошибка от сервера (например, дубликат email)
-                                Toast.makeText(getContext(), "Ошибка регистрации: " + response.message(), Toast.LENGTH_LONG).show();
+                                Toast.makeText(getContext(), "Ошибка (возможно email уже занят)", Toast.LENGTH_LONG).show();
                             }
                         }
 
                         @Override
                         public void onFailure(Call<Object> call, Throwable t) {
-                            // Ошибка интернета или падение сервера
                             btnNext.setEnabled(true);
                             btnNext.setText("Далее");
                             Toast.makeText(getContext(), "Ошибка сети: " + t.getMessage(), Toast.LENGTH_LONG).show();

@@ -44,14 +44,9 @@ public class RoleSelectionFragment extends Fragment {
         if (getActivity() instanceof RegistrationActivity) {
             RegistrationActivity activity = (RegistrationActivity) getActivity();
 
-            // Если ты сохранил должность в отдельную переменную активности:
             if (activity.userPosition != null) {
                 position = activity.userPosition.toLowerCase();
             }
-            // (Если должность уже лежит внутри registrationData, используй это)
-            // else if (activity.registrationData.position != null) {
-            //     position = activity.registrationData.position.toLowerCase();
-            // }
         }
 
         if (position.contains("админ") || position.contains("администратор") || position.contains("глобальный")) {
@@ -59,7 +54,7 @@ public class RoleSelectionFragment extends Fragment {
             cardStudent.setVisibility(View.GONE);
             cardTeacher.setVisibility(View.GONE);
             cardAdmin.setVisibility(View.VISIBLE);
-            selectedRole = "admin"; // Сразу ставим админа, так как другие скрыты
+            selectedRole = "admin_level_2"; // ИСПРАВЛЕНО ЗДЕСЬ
         } else {
             // Оставляем Студента и Преподавателя
             cardStudent.setVisibility(View.VISIBLE);
@@ -71,48 +66,70 @@ public class RoleSelectionFragment extends Fragment {
         // === 2. ОБРАБОТКА КЛИКОВ ПО КАРТОЧКАМ ===
         cardStudent.setOnClickListener(v -> selectedRole = "student");
         cardTeacher.setOnClickListener(v -> selectedRole = "teacher");
-        cardAdmin.setOnClickListener(v -> selectedRole = "admin");
+        cardAdmin.setOnClickListener(v -> selectedRole = "admin_level_2"); // ИСПРАВЛЕНО ЗДЕСЬ
 
         // === 3. ОБРАБОТКА КНОПКИ "ПРОДОЛЖИТЬ" ===
         btnContinue.setOnClickListener(v -> {
             RegistrationActivity activity = (RegistrationActivity) getActivity();
             if (activity != null) {
-                // Записываем выбранную роль
                 activity.registrationData.requestedRole = selectedRole;
 
-                if (selectedRole.equals("admin")) {
-                    // Если выбран админ — открываем модальное окно для подтягивания кода!
+                if (selectedRole.equals("admin_level_2")) { // ИСПРАВЛЕНО ЗДЕСЬ
+                    // Открываем шторку (заявка отправится внутри неё)
                     AdminCodeDialog dialog = new AdminCodeDialog();
                     dialog.show(getParentFragmentManager(), "AdminCodeDialog");
                 } else {
-                    // Если студент или препод — отправляем данные на сервер и завершаем регистрацию
-                    EduBelApi api = ApiClient.getClient().create(EduBelApi.class);
-                    api.registerUser(activity.registrationData).enqueue(new Callback<Object>() {
-                        @Override
-                        public void onResponse(Call<Object> call, Response<Object> response) {
-                            if (response.isSuccessful()) {
-                                Toast.makeText(getContext(), "Успешная регистрация!", Toast.LENGTH_SHORT).show();
-                                activity.finish(); // Закрываем экран регистрации
-                            } else {
-                                Toast.makeText(getContext(), "Ошибка регистрации", Toast.LENGTH_SHORT).show();
-                            }
-                        }
-
-                        @Override
-                        public void onFailure(Call<Object> call, Throwable t) {
-                            Toast.makeText(getContext(), "Сетевая ошибка: " + t.getMessage(), Toast.LENGTH_SHORT).show();
-                        }
-                    });
+                    // Обычный юзер просто завершает регистрацию
+                    Toast.makeText(getContext(), "Добро пожаловать!", Toast.LENGTH_SHORT).show();
+                    activity.finish();
                 }
             }
         });
 
-        // === 4. КНОПКА "НАЗАД" ===
+        // === 4. УМНАЯ КНОПКА "НАЗАД" ===
         btnBack.setOnClickListener(v -> {
-            if (getActivity() != null) {
-                // Откатываем именно фрагмент, а не закрываем активность
-                getActivity().getSupportFragmentManager().popBackStack();
+            RegistrationActivity activity = (RegistrationActivity) getActivity();
+            if (activity != null) {
+                // Если requestStatus не пустой — юзер пришел из Логина. Он уже есть в БД!
+                if (activity.requestStatus != null && !activity.requestStatus.isEmpty()) {
+                    // Выкидываем его полностью из регистрации обратно на экран входа
+                    android.content.Intent intent = new android.content.Intent(activity, LoginActivity.class);
+                    intent.setFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK | android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                    activity.finish();
+                } else {
+                    // Это обычная регистрация, пускаем назад на ввод данных
+                    activity.getSupportFragmentManager().popBackStack();
+                }
             }
         });
+
+        // === 5. ОБРАБОТКА СТАТУСОВ (ОЖИДАНИЕ ИЛИ ОТКАЗ) ===
+        RegistrationActivity activity = (RegistrationActivity) getActivity();
+        if (activity != null && activity.requestStatus != null) {
+            String status = activity.requestStatus;
+
+            if ("pending".equals(status)) {
+                // Юзер в режиме ожидания
+                selectedRole = "admin_level_2";
+                btnContinue.setText("Проверить статус заявки");
+                cardStudent.setVisibility(View.GONE);
+                cardTeacher.setVisibility(View.GONE);
+                cardAdmin.setVisibility(View.VISIBLE);
+                Toast.makeText(getContext(), "Ваша заявка на рассмотрении", Toast.LENGTH_LONG).show();
+
+            } else if ("rejected".equals(status)) {
+                // СУПЕР-АДМИН ОТКЛОНИЛ ЗАЯВКУ
+                selectedRole = "student";
+                btnContinue.setText("Завершить регистрацию");
+
+                // Оставляем обычные роли, но ПРЯЧЕМ карточку админа, чтобы не спамил
+                cardStudent.setVisibility(View.VISIBLE);
+                cardTeacher.setVisibility(View.VISIBLE);
+                cardAdmin.setVisibility(View.GONE);
+
+                Toast.makeText(getContext(), "Вам отказано в доступе. Выберите другую роль.", Toast.LENGTH_LONG).show();
+            }
+        }
     }
 }

@@ -26,7 +26,7 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        // Привязываем переменные к твоему дизайну
+        // Привязываем переменные к дизайну
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
         btnLogin = findViewById(R.id.btnLogin);
@@ -42,11 +42,15 @@ public class LoginActivity extends AppCompatActivity {
                 return;
             }
 
+            // Блокируем кнопку от двойного нажатия
+            btnLogin.setEnabled(false);
+            btnLogin.setText("Загрузка...");
+
             // Отправляем данные на бэкенд
             loginUser(email, password);
         });
 
-        // Переход на экран регистрации (если у тебя уже есть RegistrationActivity)
+        // Переход на экран регистрации
         tvGoToRegistration.setOnClickListener(v -> {
             Intent intent = new Intent(LoginActivity.this, RegistrationActivity.class);
             startActivity(intent);
@@ -62,21 +66,46 @@ public class LoginActivity extends AppCompatActivity {
         api.loginUser(request).enqueue(new retrofit2.Callback<LoginResponse>() {
             @Override
             public void onResponse(retrofit2.Call<LoginResponse> call, retrofit2.Response<LoginResponse> response) {
-                if (response.isSuccessful() && response.body() != null) {
-                    // Сервер ответил 200 OK, пароль верный!
-                    String role = response.body().getRole();
-                    Toast.makeText(LoginActivity.this, "Успешный вход! Роль: " + role, Toast.LENGTH_LONG).show();
+                btnLogin.setEnabled(true);
+                btnLogin.setText("Войти в аккаунт");
 
-                    // TODO: Здесь мы добавим переход на нужный Dashboard в зависимости от role
+                if (response.isSuccessful() && response.body() != null) {
+                    String role = response.body().getRole();
+                    String requestStatus = response.body().getRequestStatus(); // Берем статус из бэкенда
+
+                    Toast.makeText(LoginActivity.this, "Успешный вход!", Toast.LENGTH_SHORT).show();
+
+                    // === РОУТИНГ ПО РОЛЯМ (РИСУНОК А) ===
+                    if ("super_admin".equals(role)) {
+                        startActivity(new Intent(LoginActivity.this, SuperAdminDashboardActivity.class));
+                        finish();
+                    } else if ("admin_level_2".equals(role)) {
+                        Toast.makeText(LoginActivity.this, "Загружаем дашборд админа...", Toast.LENGTH_SHORT).show();
+                        // startActivity(new Intent(LoginActivity.this, AdminDashboardActivity.class));
+                        // finish();
+                    } else {
+                        // Обычный 'user'. Смотрим, что у него с заявкой.
+                        Intent intent = new Intent(LoginActivity.this, RegistrationActivity.class);
+                        intent.putExtra("START_STEP", 3); // Даем команду открыть 3-й шаг
+                        intent.putExtra("USER_EMAIL", email); // Передаем почту для автозаполнения
+
+                        if ("pending".equals(requestStatus) || "approved".equals(requestStatus) || "rejected".equals(requestStatus)) {
+                            intent.putExtra("REQUEST_STATUS", requestStatus);
+                        }
+
+                        startActivity(intent);
+                        finish();
+                    }
                 } else {
-                    // Сервер ответил ошибкой (например, 401 Неверный пароль)
                     Toast.makeText(LoginActivity.this, "Неверный E-mail или пароль", Toast.LENGTH_SHORT).show();
                 }
             }
 
             @Override
             public void onFailure(retrofit2.Call<LoginResponse> call, Throwable t) {
-                // Сервер выключен, нет интернета или ошибка в JSON
+                // Сервер выключен, нет интернета
+                btnLogin.setEnabled(true);
+                btnLogin.setText("Войти в аккаунт");
                 Toast.makeText(LoginActivity.this, "Ошибка сети: " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
