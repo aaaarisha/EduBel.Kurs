@@ -54,8 +54,14 @@ public class SuperAdminDashboardActivity extends AppCompatActivity {
             selectTab(3);
         });
 
+        tabUsers.setOnClickListener(v -> {
+            // Загружаем наш новый фрагмент с пользователями
+            loadFragment(new SuperAdminUsersFragment());
+            selectTab(3);
+        });
+
+        // ВОТ ЭТОТ БЛОК НУЖНО ПРОВЕРИТЬ ИЛИ ВЕРНУТЬ НА МЕСТО:
         tabRequests.setOnClickListener(v -> {
-            // Переключаемся на наши Заявки
             loadFragment(new ModerationQueueFragment());
             selectTab(4);
         });

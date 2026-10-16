@@ -4,6 +4,7 @@ public class LoginResponse {
     private String token;
     private String role;
     private String requestStatus; // Наше новое поле!
+    private String uiMode;
 
     public String getToken() {
         return token;
@@ -18,4 +19,7 @@ public class LoginResponse {
     }
 
 
+    public String getUiMode() {
+        return  uiMode;
+    }
 }

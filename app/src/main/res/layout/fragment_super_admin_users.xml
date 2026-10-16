@@ -90,6 +90,7 @@
                     android:layout_height="match_parent"
                     android:layout_marginStart="10dp"
                     android:background="@android:color/transparent"
+                    android:id="@+id/etSearch"
                     android:hint="Поиск по ФИО, email или роли..."
                     android:textColorHint="#94A3B8"
                     android:textSize="13sp" />
@@ -118,6 +119,7 @@
                 <com.google.android.material.button.MaterialButton
                     style="?attr/materialButtonOutlinedStyle"
                     android:layout_width="wrap_content"
+                    android:id="@+id/btnFilterAll"
                     android:layout_height="32dp"
                     android:layout_marginEnd="8dp"
                     android:insetTop="0dp"
@@ -136,6 +138,7 @@
                 <com.google.android.material.button.MaterialButton
                     style="?attr/materialButtonOutlinedStyle"
                     android:layout_width="wrap_content"
+                    android:id="@+id/btnFilterGlobal"
                     android:layout_height="32dp"
                     android:layout_marginEnd="8dp"
                     android:insetTop="0dp"
@@ -153,12 +156,51 @@
                 <com.google.android.material.button.MaterialButton
                     style="?attr/materialButtonOutlinedStyle"
                     android:layout_width="wrap_content"
+                    android:id="@+id/btnFilterLocal"
                     android:layout_height="32dp"
                     android:layout_marginEnd="8dp"
                     android:insetTop="0dp"
                     android:insetBottom="0dp"
                     android:paddingHorizontal="12dp"
                     android:text="Local Admins"
+                    android:textAllCaps="false"
+                    android:textColor="#475569"
+                    android:textSize="13sp"
+                    app:cornerRadius="16dp"
+                    app:strokeColor="#E2E8F0"
+
+                    tools:ignore="TouchTargetSizeCheck" />
+                <!-- Добавь эти кнопки сразу после Local Admins -->
+
+                <!-- Неактивный чип "Преподаватели" -->
+                <com.google.android.material.button.MaterialButton
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:id="@+id/btnFilterTeachers"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:layout_marginEnd="8dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:paddingHorizontal="12dp"
+                    android:text="Преподаватели"
+                    android:textAllCaps="false"
+                    android:textColor="#475569"
+                    android:textSize="13sp"
+                    app:cornerRadius="16dp"
+                    app:strokeColor="#E2E8F0"
+                    tools:ignore="TouchTargetSizeCheck" />
+
+                <!-- Неактивный чип "Студенты" -->
+                <com.google.android.material.button.MaterialButton
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:id="@+id/btnFilterStudents"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:layout_marginEnd="8dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:paddingHorizontal="12dp"
+                    android:text="Студенты"
                     android:textAllCaps="false"
                     android:textColor="#475569"
                     android:textSize="13sp"

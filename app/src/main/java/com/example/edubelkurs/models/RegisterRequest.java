@@ -8,7 +8,8 @@ public class RegisterRequest {
     public String email = "";
     public String password = "";
     public String phone = "";
-    public String city = "";
-    public String region = ""; // Добавили область
+    public String cityName = "";
+    public String regionName = "";
     public String requestedRole = "student";
+    public String uiMode = "";
 }

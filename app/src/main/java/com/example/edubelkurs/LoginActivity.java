@@ -70,34 +70,63 @@ public class LoginActivity extends AppCompatActivity {
                 btnLogin.setText("Войти в аккаунт");
 
                 if (response.isSuccessful() && response.body() != null) {
-                    String role = response.body().getRole();
-                    String requestStatus = response.body().getRequestStatus(); // Берем статус из бэкенда
+                    String globalRole = response.body().getRole();
+                    String uiMode = response.body().getUiMode(); // Обязательно добавь геттер в LoginResponse
+                    String requestStatus = response.body().getRequestStatus();
 
                     Toast.makeText(LoginActivity.this, "Успешный вход!", Toast.LENGTH_SHORT).show();
 
-                    // === РОУТИНГ ПО РОЛЯМ (РИСУНОК А) ===
-                    if ("super_admin".equals(role)) {
+                    // === 1. ПРОВЕРКА ВЫСШИХ ПРАВ (Игнорируем uiMode) ===
+                    if ("super_admin".equals(globalRole)) {
                         startActivity(new Intent(LoginActivity.this, SuperAdminDashboardActivity.class));
                         finish();
-                    } else if ("admin_level_2".equals(role)) {
-                        Toast.makeText(LoginActivity.this, "Загружаем дашборд админа...", Toast.LENGTH_SHORT).show();
-                        // startActivity(new Intent(LoginActivity.this, AdminDashboardActivity.class));
-                        // finish();
-                    } else {
-                        // Обычный 'user'. Смотрим, что у него с заявкой.
-                        Intent intent = new Intent(LoginActivity.this, RegistrationActivity.class);
-                        intent.putExtra("START_STEP", 3); // Даем команду открыть 3-й шаг
-                        intent.putExtra("USER_EMAIL", email); // Передаем почту для автозаполнения
+                        return;
+                    }
 
-                        if ("pending".equals(requestStatus) || "approved".equals(requestStatus) || "rejected".equals(requestStatus)) {
+                    if ("admin_level_2".equals(globalRole)) {
+                        Toast.makeText(LoginActivity.this, "Загружаем дашборд глобального админа...", Toast.LENGTH_SHORT).show();
+                        // ПОДКЛЮЧИЛИ ТВОЙ НОВЫЙ ИНТЕРФЕЙС:
+                        startActivity(new Intent(LoginActivity.this, GlobalAdminActivity.class));
+                        finish();
+                        return;
+                    }
+
+                    // === 2. ОБРАБОТКА ОБЫЧНЫХ ЮЗЕРОВ ПО uiMode И СТАТУСУ ===
+
+                    // 1. Сначала проверяем, висит ли АКТИВНАЯ заявка или получен отказ
+                    if ("pending".equals(requestStatus) || "rejected".equals(requestStatus)) {
+                        // Юзер ждет аппрува или получил отказ! Кидаем его на экран ожидания.
+                        Intent intent = new Intent(LoginActivity.this, RegistrationActivity.class);
+                        intent.putExtra("START_STEP", 3);
+                        intent.putExtra("USER_EMAIL", email);
+
+                        if (requestStatus != null && !requestStatus.isEmpty()) {
                             intent.putExtra("REQUEST_STATUS", requestStatus);
                         }
 
                         startActivity(intent);
                         finish();
+                        return; // Обязательно выходим отсюда!
                     }
-                } else {
-                    Toast.makeText(LoginActivity.this, "Неверный E-mail или пароль", Toast.LENGTH_SHORT).show();
+
+                    // 2. Если заявок нет (или они одобрены), спокойно пускаем по интерфейсу!
+                    if ("local_admin".equals(uiMode)) {
+                        Toast.makeText(LoginActivity.this, "Загружаем дашборд локального админа...", Toast.LENGTH_SHORT).show();
+                        // Как создашь активность для локального админа - раскомментируй эту строку:
+                        // startActivity(new Intent(LoginActivity.this, LocalAdminActivity.class));
+                        // finish();
+
+                    } else if ("teacher".equals(uiMode)) {
+                        Toast.makeText(LoginActivity.this, "Загружаем UI Преподавателя...", Toast.LENGTH_SHORT).show();
+                        // startActivity(new Intent(LoginActivity.this, TeacherDashboardActivity.class));
+                        // finish();
+
+                    } else {
+                        // По умолчанию для uiMode = "student"
+                        Toast.makeText(LoginActivity.this, "Загружаем UI Студента...", Toast.LENGTH_SHORT).show();
+                        // startActivity(new Intent(LoginActivity.this, StudentDashboardActivity.class));
+                        // finish();
+                    }
                 }
             }
 

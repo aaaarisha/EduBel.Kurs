@@ -89,8 +89,8 @@ public class RegistrationStepSecondFragment extends Fragment {
                 RegistrationActivity activity = (RegistrationActivity) getActivity();
                 if (activity != null && activity.registrationData != null) {
                     activity.registrationData.phone = phone;
-                    activity.registrationData.region = region;
-                    activity.registrationData.city = city;
+                    activity.registrationData.regionName = region;
+                    activity.registrationData.cityName = city;
 
                     btnNext.setEnabled(false);
                     btnNext.setText("Отправка...");

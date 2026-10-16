@@ -18,6 +18,8 @@ public class RegistrationActivity extends AppCompatActivity {
     public String requestStatus = "";
     public String userEmail = "";
     public String userPassword = "";
+    public  String  uiMode = "";
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

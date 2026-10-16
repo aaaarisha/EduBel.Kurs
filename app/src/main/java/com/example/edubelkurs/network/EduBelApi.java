@@ -40,4 +40,25 @@ public interface EduBelApi {
     @retrofit2.http.GET("/api/auth/check-code")
     retrofit2.Call<java.util.Map<String, String>> checkApprovedCode(@retrofit2.http.Query("email") String email);
 
+    // --- УПРАВЛЕНИЕ ПОЛЬЗОВАТЕЛЯМИ (SUPER ADMIN) ---
+
+    // Получить всех юзеров
+    @retrofit2.http.GET("/api/admin/users")
+    retrofit2.Call<java.util.List<com.example.edubelkurs.models.UserModel>> getAllUsers();
+
+    // Создать юзера (из шторки)
+    @retrofit2.http.POST("/api/admin/users")
+    retrofit2.Call<com.example.edubelkurs.models.UserModel> createUser(@retrofit2.http.Body com.example.edubelkurs.models.UserModel user);
+
+    // Обновить юзера (экран редактирования)
+    @retrofit2.http.PUT("/api/admin/users/{id}")
+    retrofit2.Call<com.example.edubelkurs.models.UserModel> updateUser(@retrofit2.http.Path("id") String id, @retrofit2.http.Body com.example.edubelkurs.models.UserModel user);
+
+    // Удалить юзера
+    @retrofit2.http.DELETE("/api/admin/users/{id}")
+    retrofit2.Call<Void> deleteUser(@retrofit2.http.Path("id") String id);
+
+    @POST("/api/users/{id}/ui-mode")
+    Call<Object> updateUiMode(@Path("id") String userId, @Body java.util.Map<String, String> body);
+
 }
