@@ -3,6 +3,7 @@ package com.example.edubelkurs.network;
 import com.example.edubelkurs.models.InviteCodeHistoryResponse;
 import com.example.edubelkurs.models.LoginRequest;
 import com.example.edubelkurs.models.LoginResponse;
+import com.example.edubelkurs.models.OrganizationModel;
 import com.example.edubelkurs.models.RegisterRequest;
 import com.example.edubelkurs.models.RoleRequestResponse;
 
@@ -60,5 +61,58 @@ public interface EduBelApi {
 
     @POST("/api/users/{id}/ui-mode")
     Call<Object> updateUiMode(@Path("id") String userId, @Body java.util.Map<String, String> body);
+
+    // Получить список всех организаций
+    @retrofit2.http.GET("/api/organizations")
+    retrofit2.Call<java.util.List<OrganizationModel>> getAllOrganizations();
+
+    // Создать новую организацию
+    @retrofit2.http.POST("/api/organizations")
+    retrofit2.Call<java.util.Map<String, String>> createOrganization(@retrofit2.http.Body com.example.edubelkurs.models.CreateOrgRequest request);
+
+    // Обновить организацию
+    @retrofit2.http.PUT("/api/organizations/{id}")
+    retrofit2.Call<java.util.Map<String, String>> updateOrganization(
+            @retrofit2.http.Path("id") String id,
+            @retrofit2.http.Body com.example.edubelkurs.models.CreateOrgRequest request
+    ); // Используем CreateOrgRequest, так как поля те же
+
+    // Удалить организацию
+    @retrofit2.http.DELETE("/api/organizations/{id}")
+    retrofit2.Call<java.util.Map<String, String>> deleteOrganization(
+            @retrofit2.http.Path("id") String id
+    );
+
+    // Получить участников организации
+    @retrofit2.http.GET("/api/organizations/{id}/members")
+    retrofit2.Call<java.util.List<com.example.edubelkurs.models.UserModel>> getOrganizationMembers(
+            @retrofit2.http.Path("id") String id
+    );
+
+    // Удалить участника
+    @retrofit2.http.DELETE("/api/organizations/{orgId}/members/{userId}")
+    retrofit2.Call<java.util.Map<String, String>> removeOrganizationMember(
+            @retrofit2.http.Path("orgId") String orgId,
+            @retrofit2.http.Path("userId") String userId
+    );
+
+    // Добавить участника (понадобится тебе на экране добавления)
+    @retrofit2.http.POST("/api/organizations/{id}/members")
+    retrofit2.Call<java.util.Map<String, String>> addOrganizationMember(
+            @retrofit2.http.Path("id") String orgId,
+            @retrofit2.http.Body java.util.Map<String, String> requestBody // Передаем {"email": "...", "role": "..."}
+    );
+
+    // Получение статистики для дашборда
+    @retrofit2.http.GET("/api/dashboard/stats")
+    retrofit2.Call<com.example.edubelkurs.models.DashboardStats> getDashboardStats();
+
+    // График организаций
+    @retrofit2.http.GET("/api/dashboard/chart")
+    retrofit2.Call<java.util.List<com.example.edubelkurs.models.ChartDataModel>> getChartData();
+
+    // График заявок
+    @retrofit2.http.GET("/api/dashboard/requests")
+    retrofit2.Call<java.util.List<com.example.edubelkurs.models.RequestsChartModel>> getRequestsChartData();
 
 }

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="342"
+    android:viewportHeight="200">
+
+  <!-- Сдвигаем рисунок влево и вверх, чтобы срезать пустые поля от тени Figma -->
+  <group
+      android:translateX="-21"
+      android:translateY="-12">
+
+    <clip-path
+        android:pathData="M45,12L339,12A24,24 0,0 1,363 36L363,188A24,24 0,0 1,339 212L45,212A24,24 0,0 1,21 188L21,36A24,24 0,0 1,45 12z"/>
+    <path
+        android:pathData="M45,12L339,12A24,24 0,0 1,363 36L363,188A24,24 0,0 1,339 212L45,212A24,24 0,0 1,21 188L21,36A24,24 0,0 1,45 12z">
+      <aapt:attr name="android:fillColor">
+        <gradient
+            android:startX="21"
+            android:startY="112"
+            android:endX="363"
+            android:endY="112"
+            android:type="linear">
+          <item android:offset="0" android:color="#FF2563EB"/>
+          <item android:offset="1" android:color="#FF1E3A8A"/>
+        </gradient>
+      </aapt:attr>
+    </path>
+    <path
+        android:pathData="M311,-8L311,-8A90,90 0,0 1,401 82L401,82A90,90 0,0 1,311 172L311,172A90,90 0,0 1,221 82L221,82A90,90 0,0 1,311 -8z"
+        android:fillColor="#ffffff"
+        android:fillAlpha="0.1"/>
+    <path
+        android:pathData="M341,112L341,112A60,60 0,0 1,401 172L401,172A60,60 0,0 1,341 232L341,232A60,60 0,0 1,281 172L281,172A60,60 0,0 1,341 112z"
+        android:fillColor="#ffffff"
+        android:fillAlpha="0.05"/>
+  </group>
+</vector>

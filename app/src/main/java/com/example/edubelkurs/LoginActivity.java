@@ -113,13 +113,13 @@ public class LoginActivity extends AppCompatActivity {
                     if ("local_admin".equals(uiMode)) {
                         Toast.makeText(LoginActivity.this, "Загружаем дашборд локального админа...", Toast.LENGTH_SHORT).show();
                         // Как создашь активность для локального админа - раскомментируй эту строку:
-                        // startActivity(new Intent(LoginActivity.this, LocalAdminActivity.class));
-                        // finish();
+                        startActivity(new Intent(LoginActivity.this, LocalAdminActivity.class));
+                        finish();
 
                     } else if ("teacher".equals(uiMode)) {
                         Toast.makeText(LoginActivity.this, "Загружаем UI Преподавателя...", Toast.LENGTH_SHORT).show();
-                        // startActivity(new Intent(LoginActivity.this, TeacherDashboardActivity.class));
-                        // finish();
+                        startActivity(new Intent(LoginActivity.this, TeacherActivity.class));
+                        finish();
 
                     } else {
                         // По умолчанию для uiMode = "student"

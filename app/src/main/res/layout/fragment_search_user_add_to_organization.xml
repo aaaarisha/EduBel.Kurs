@@ -92,13 +92,13 @@
                 app:tint="#2563EB" />
 
             <EditText
-                android:id="@+id/etSearchEmail"
+                android:id="@+id/etSearch"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_marginStart="12dp"
                 android:background="@null"
                 android:hint="Email пользователя"
-                android:text="ivanov.sm@gmail.com"
+                android:text=""
                 android:inputType="textEmailAddress"
                 android:textColor="#0F172A"
                 android:textSize="14sp"
@@ -108,99 +108,14 @@
 
     <!-- Карточка найденного пользователя -->
     <!-- Изначально можно скрыть (android:visibility="gone") до момента успешного поиска -->
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardFoundUser"
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvSearchResults"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:layout_marginTop="24dp"
-        app:cardBackgroundColor="#F8FAFC"
-        app:cardCornerRadius="20dp"
-        app:cardElevation="0dp"
-        app:strokeColor="#E2E8F0"
-        app:strokeWidth="1dp">
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="16dp">
-
-            <!-- Аватарка -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardAvatar"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                app:cardBackgroundColor="#EFF6FF"
-                app:cardCornerRadius="24dp"
-                app:cardElevation="0dp"
-                app:strokeWidth="0dp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
-
-                <TextView
-                    android:id="@+id/tvInitials"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:text="СИ"
-                    android:textColor="#2563EB"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Информация о пользователе -->
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:orientation="vertical"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/cardAvatar"
-                app:layout_constraintTop_toTopOf="parent">
-
-                <TextView
-                    android:id="@+id/tvFoundUserName"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Иванов Сергей Маркович"
-                    android:textColor="#0F172A"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvFoundUserEmail"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="ivanov.sm@gmail.com"
-                    android:textColor="#64748B"
-                    android:textSize="12sp" />
-
-                <!-- Бейдж роли на белом фоне -->
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    app:cardBackgroundColor="#FFFFFF"
-                    app:cardCornerRadius="6dp"
-                    app:cardElevation="0dp"
-                    app:strokeWidth="0dp">
-
-                    <TextView
-                        android:id="@+id/tvFoundUserRole"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:paddingHorizontal="6dp"
-                        android:paddingVertical="4dp"
-                        android:text="СТУДЕНТ"
-                        android:textColor="#64748B"
-                        android:textSize="10sp"
-                        android:textStyle="bold" />
-                </com.google.android.material.card.MaterialCardView>
-            </LinearLayout>
-        </androidx.constraintlayout.widget.ConstraintLayout>
-    </com.google.android.material.card.MaterialCardView>
+        android:clipToPadding="false"
+        android:paddingBottom="80dp" />
 
     <!-- Отступ, чтобы кнопка всегда была прижата ко дну, но с зазором -->
     <Space
@@ -208,16 +123,6 @@
         android:layout_height="32dp" />
 
     <!-- Главная кнопка действия -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnAddMember"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:text="Добавить в организацию"
-        android:textAllCaps="false"
-        android:textColor="#FFFFFF"
-        android:textSize="15sp"
-        android:textStyle="bold"
-        app:backgroundTint="#2563EB"
-        app:cornerRadius="16dp" />
+
 
 </LinearLayout>

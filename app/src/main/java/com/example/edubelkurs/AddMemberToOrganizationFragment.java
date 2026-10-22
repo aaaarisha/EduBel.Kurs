@@ -1,64 +1,69 @@
 package com.example.edubelkurs;
 
 import android.os.Bundle;
-
-import androidx.fragment.app.Fragment;
-
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link AddMemberToOrganizationFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
-public class AddMemberToOrganizationFragment extends Fragment {
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
+import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+import com.google.android.material.card.MaterialCardView;
 
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+// ВАЖНО: Наследуемся от BottomSheetDialogFragment, чтобы выезжало снизу
+public class AddMemberToOrganizationFragment extends BottomSheetDialogFragment {
 
-    public AddMemberToOrganizationFragment() {
-        // Required empty public constructor
-    }
+    private String orgId;
 
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment AddMemberToOrganizationFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static AddMemberToOrganizationFragment newInstance(String param1, String param2) {
-        AddMemberToOrganizationFragment fragment = new AddMemberToOrganizationFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
-    }
+    public AddMemberToOrganizationFragment() {}
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
-        }
-    }
-
-    @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        // Убедись, что имя файла верстки указано правильно
         return inflater.inflate(R.layout.fragment_add_member_to_organization, container, false);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        // Получаем ID организации из предыдущего экрана
+        if (getArguments() != null) {
+            orgId = getArguments().getString("orgId");
+        }
+
+        MaterialCardView btnCreateNew = view.findViewById(R.id.btnCreateNew);
+        MaterialCardView btnFindExisting = view.findViewById(R.id.btnFindExisting);
+
+        // 1. ОПЦИЯ: Найти существующего (открываем нашу готовую шторку поиска)
+        btnFindExisting.setOnClickListener(v -> {
+            dismiss(); // Сначала закрываем текущую шторку
+
+            // Открываем шторку поиска и передаем ей orgId
+            SearchUserAddToOrganizationFragment searchFragment = new SearchUserAddToOrganizationFragment();
+            Bundle bundle = new Bundle();
+            bundle.putString("orgId", orgId);
+            searchFragment.setArguments(bundle);
+            searchFragment.show(getParentFragmentManager(), "SearchUserBottomSheet");
+        });
+
+        // 2. ОПЦИЯ: Создать нового
+        btnCreateNew.setOnClickListener(v -> {
+            dismiss(); // Сперва закрываем текущую шторку выбора
+
+            // Создаем нашу шторку добавления пользователя
+            AddUserBottomSheet addSheet = new AddUserBottomSheet();
+
+            // Передаем orgId, чтобы привязать к организации
+            Bundle bundle = new Bundle();
+            bundle.putString("orgId", orgId);
+            bundle.putString("orgName", getArguments().getString("orgName"));
+            addSheet.setArguments(bundle);
+
+            // Открываем как BottomSheet
+            addSheet.show(getParentFragmentManager(), "AddUserBottomSheet");
+        });
     }
 }

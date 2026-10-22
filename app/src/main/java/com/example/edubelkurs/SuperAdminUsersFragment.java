@@ -101,7 +101,7 @@ public class SuperAdminUsersFragment extends Fragment {
         rvUsers.setLayoutManager(new LinearLayoutManager(getContext()));
 
         // Инициализируем адаптер и слушаем клик по кнопке "Редактировать"
-        adapter = new UsersAdapter(new ArrayList<>(), user -> {
+        adapter = new UsersAdapter(new ArrayList<>(),false, user -> {
             EditUserFragment editFragment = new EditUserFragment();
 
             // Упаковываем данные выбранного юзера, чтобы передать на следующий экран
@@ -202,15 +202,24 @@ public class SuperAdminUsersFragment extends Fragment {
         for (UserModel user : fullUserList) {
             // --- 1. Проверяем роль ---
             boolean matchesRole = true;
-            String userRole = user.getRole() != null ? user.getRole().toLowerCase() : "";
 
-            if (currentRoleFilter.equals("Global Admins") && !("global_admin".equals(userRole) || "admin_level_2".equals(userRole))) {
+            String globalRole = user.getRole() != null ? user.getRole().toLowerCase() : "";
+            String uiMode = user.getUiMode() != null ? user.getUiMode().toLowerCase() : "";
+
+            // Вычисляем фактическую роль точно так же, как в адаптере
+            String actualRole = globalRole;
+            if (globalRole.equals("user") || globalRole.isEmpty()) {
+                actualRole = uiMode;
+            }
+
+            // Теперь фильтруем по ACTUAL ROLE, а не по базе
+            if (currentRoleFilter.equals("Global Admins") && !("global_admin".equals(actualRole) || "admin_level_2".equals(actualRole))) {
                 matchesRole = false;
-            } else if (currentRoleFilter.equals("Local Admins") && !("local_admin".equals(userRole) || "admin_level_1".equals(userRole))) {
+            } else if (currentRoleFilter.equals("Local Admins") && !("local_admin".equals(actualRole) || "admin_level_1".equals(actualRole))) {
                 matchesRole = false;
-            } else if (currentRoleFilter.equals("Преподаватели") && !"teacher".equals(userRole)) {
+            } else if (currentRoleFilter.equals("Преподаватели") && !"teacher".equals(actualRole)) {
                 matchesRole = false;
-            } else if (currentRoleFilter.equals("Студенты") && !("student".equals(userRole) || "user".equals(userRole))) {
+            } else if (currentRoleFilter.equals("Студенты") && !("student".equals(actualRole) || "user".equals(actualRole))) {
                 matchesRole = false;
             }
 

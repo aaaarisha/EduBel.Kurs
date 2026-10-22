@@ -31,6 +31,8 @@ public class AddUserBottomSheet extends BottomSheetDialogFragment {
     private TextInputEditText etLastName, etFirstName, etMiddleName, etEmail, etPhone, etRegion, etCity, etPosition;
     private AutoCompleteTextView dropdownRole, dropdownOrganization;
     private MaterialButton btnAddUser;
+    private String preselectedOrgId = null;
+    private String preselectedOrgName = null;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -54,6 +56,27 @@ public class AddUserBottomSheet extends BottomSheetDialogFragment {
         TextInputEditText etEmail = view.findViewById(R.id.etEmail);
 
         MaterialButton btnAddUser = view.findViewById(R.id.btnAddUser);
+
+        // Ловим переданный ID организации
+        if (getArguments() != null) {
+            preselectedOrgId = getArguments().getString("orgId");
+            preselectedOrgName = getArguments().getString("orgName");
+        }
+
+        // Теперь ID точно правильный!
+        dropdownOrganization = view.findViewById(R.id.etOrganization);
+
+        if (preselectedOrgId != null) {
+            if (dropdownOrganization != null) {
+                // Подставляем реальное имя организации
+                dropdownOrganization.setText(preselectedOrgName != null ? preselectedOrgName : "", false);
+
+                // Блокируем поле
+                dropdownOrganization.setEnabled(false);
+                dropdownOrganization.setFocusable(false);
+                dropdownOrganization.setAlpha(0.6f);
+            }
+        }
 
         dropdownRole = view.findViewById(R.id.etRole);
 

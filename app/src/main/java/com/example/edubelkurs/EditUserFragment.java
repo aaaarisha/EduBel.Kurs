@@ -62,6 +62,7 @@ public class EditUserFragment extends Fragment {
             if (etFirstName != null) etFirstName.setText(currentUser.getFirstName());
             if (etLastName != null) etLastName.setText(currentUser.getLastName());
             if (etPatronymic != null) etPatronymic.setText(currentUser.getPatronymic());
+            if (etEmail != null) etEmail.setText(currentUser.getEmail());
             if (etRegPhone != null) etRegPhone.setText(currentUser.getPhone());
             if (etRegion != null) etRegion.setText(currentUser.getRegion());
             if (etCity != null) etCity.setText(currentUser.getCity());
@@ -127,15 +128,36 @@ public class EditUserFragment extends Fragment {
         }
 
         // 5. Кнопка "Обновить"
+        // 5. Кнопка "Обновить"
         if (btnUpdate != null) {
             btnUpdate.setOnClickListener(v -> {
                 if (currentUser == null) return;
 
-                // Считываем новые данные
-                currentUser.setFirstName(etFirstName.getText().toString().trim());
-                currentUser.setLastName(etLastName.getText().toString().trim());
-                currentUser.setEmail(etEmail.getText().toString().trim());
+                // Считываем текстовые поля
+                if (etFirstName != null) currentUser.setFirstName(etFirstName.getText().toString().trim());
+                if (etLastName != null) currentUser.setLastName(etLastName.getText().toString().trim());
+                if (etEmail != null) currentUser.setEmail(etEmail.getText().toString().trim());
 
+                // === СЧИТЫВАЕМ И КОНВЕРТИРУЕМ РОЛЬ ИЗ ВЫПАДАЮЩЕГО СПИСКА ===
+                if (dropdownRole != null) {
+                    String selectedRoleText = dropdownRole.getText().toString();
+                    String roleForDb = "student"; // Роль по умолчанию для БД
+
+                    // Конвертируем красивый текст обратно в системный ключ для БД
+                    if ("Global Admin".equals(selectedRoleText)) {
+                        roleForDb = "admin_level_2";
+                    } else if ("Local Admin".equals(selectedRoleText)) {
+                        roleForDb = "local_admin";
+                    } else if ("Преподаватель".equals(selectedRoleText)) {
+                        roleForDb = "teacher";
+                    } else if ("Студент".equals(selectedRoleText)) {
+                        roleForDb = "student";
+                    }
+
+                    currentUser.setRole(roleForDb);
+                }
+
+                // Отправляем обновленный объект (теперь с новой ролью!) на сервер
                 updateUserOnServer(currentUser);
             });
         }

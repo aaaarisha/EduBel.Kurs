@@ -112,11 +112,14 @@
         </com.google.android.material.card.MaterialCardView>
 
         <!-- Обновленные фильтры: Все, Активные, На модерации, Заблок. -->
+        <!-- Обновленные фильтры: Все, Частные, Гос, Активные, Неактивные -->
+        <!-- Обновленные кастомные фильтры-кнопки -->
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="24dp"
+            android:clipToPadding="false"
             android:scrollbars="none">
 
             <LinearLayout
@@ -124,42 +127,94 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
-                <com.google.android.material.chip.ChipGroup
-                    android:id="@+id/chipGroupFilters"
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFilterAll"
+                    style="?attr/materialButtonOutlinedStyle"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    app:singleSelection="true">
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="8dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:paddingHorizontal="16dp"
+                    android:text="Все"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    app:backgroundTint="#2563EB"
+                    app:cornerRadius="18dp"
+                    app:strokeWidth="0dp" />
 
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipAll"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Все"
-                        android:textColor="@color/white"
-                        android:checked="true"
-                        app:chipBackgroundColor="#2563EB"
-                        app:chipStrokeWidth="0dp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFilterPrivate"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="8dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:paddingHorizontal="16dp"
+                    android:text="Частные"
+                    android:textAllCaps="false"
+                    android:textColor="#0F172A"
+                    android:textSize="13sp"
+                    app:backgroundTint="#FFFFFF"
+                    app:cornerRadius="18dp"
+                    app:strokeColor="#E2E8F0"
+                    app:strokeWidth="1dp" />
 
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipActive"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Частные"
-                        android:textColor="#5A6B85"
-                        app:chipBackgroundColor="#FFFFFF"
-                        app:chipStrokeColor="#E2E8F0"
-                        app:chipStrokeWidth="1dp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFilterPublic"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="8dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:paddingHorizontal="16dp"
+                    android:text="Государственные"
+                    android:textAllCaps="false"
+                    android:textColor="#0F172A"
+                    android:textSize="13sp"
+                    app:backgroundTint="#FFFFFF"
+                    app:cornerRadius="18dp"
+                    app:strokeColor="#E2E8F0"
+                    app:strokeWidth="1dp" />
 
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipModeration"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Государственные"
-                        android:textColor="#5A6B85"
-                        app:chipBackgroundColor="#FFFFFF"
-                        app:chipStrokeColor="#E2E8F0"
-                        app:chipStrokeWidth="1dp" />
-                </com.google.android.material.chip.ChipGroup>
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFilterActive"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="8dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:paddingHorizontal="16dp"
+                    android:text="Активные"
+                    android:textAllCaps="false"
+                    android:textColor="#0F172A"
+                    android:textSize="13sp"
+                    app:backgroundTint="#FFFFFF"
+                    app:cornerRadius="18dp"
+                    app:strokeColor="#E2E8F0"
+                    app:strokeWidth="1dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFilterInactive"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:paddingHorizontal="16dp"
+                    android:text="Неактивные"
+                    android:textAllCaps="false"
+                    android:textColor="#0F172A"
+                    android:textSize="13sp"
+                    app:backgroundTint="#FFFFFF"
+                    app:cornerRadius="18dp"
+                    app:strokeColor="#E2E8F0"
+                    app:strokeWidth="1dp" />
+
             </LinearLayout>
         </HorizontalScrollView>
     </LinearLayout>

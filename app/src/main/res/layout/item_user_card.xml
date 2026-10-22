@@ -133,7 +133,7 @@
                 android:layout_height="32dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:src="@drawable/ic_menu_delete"
-                android:visibility="gone"
+                android:visibility="visible"
                 app:tint="#EF4444"
                 tools:ignore="SpeakableTextPresentCheck,TouchTargetSizeCheck"
                 tools:visibility="visible" />

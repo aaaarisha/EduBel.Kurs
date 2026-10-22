@@ -13,6 +13,7 @@ public class UserModel implements Serializable {
     private String city;
     private String position;
     private String role;
+    @com.google.gson.annotations.SerializedName("uiMode")
     private String uiMode;
     private String organizationId;
 
@@ -41,6 +42,7 @@ public class UserModel implements Serializable {
     public void setEmail(String email) {
         this.email = email;
     }
+    public void setRole(String  role){this.role = role;}
 
     public void setUiMode(String uiMode) { this.uiMode = uiMode; }
 

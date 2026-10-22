@@ -17,14 +17,16 @@ import java.util.List;
 public class UsersAdapter extends RecyclerView.Adapter<UsersAdapter.UserViewHolder> {
 
     private List<UserModel> usersList;
+    private boolean isDeleteMode;
     private OnUserClickListener listener;
 
     public interface OnUserClickListener {
-        void onEditClick(UserModel user);
+        void onActionClick(UserModel user);
     }
 
-    public UsersAdapter(List<UserModel> usersList, OnUserClickListener listener) {
+    public UsersAdapter(List<UserModel> usersList, boolean isDeleteMode, OnUserClickListener listener) {
         this.usersList = usersList;
+        this.isDeleteMode = isDeleteMode;
         this.listener = listener;
     }
 
@@ -52,38 +54,60 @@ public class UsersAdapter extends RecyclerView.Adapter<UsersAdapter.UserViewHold
         holder.tvInitials.setText(getInitials(user.getFirstName(), user.getLastName()));
 
         // 2. Раскраска бейджей и аватара в зависимости от роли
-        String role = user.getRole() != null ? user.getRole().toLowerCase() : "";
-        holder.tvUserRole.setText(role.toUpperCase());
+        // Получаем роли с сервера
+        String globalRole = user.getRole() != null ? user.getRole().toLowerCase() : "";
+        String uiMode = user.getUiMode() != null ? user.getUiMode().toLowerCase() : "";
 
-        // Получаем роль с сервера (например, "admin_level_2")
+        // МАГИЯ: Определяем, какую роль показывать на экране
+        String displayRole = globalRole;
+        if (globalRole.equals("user") || globalRole.isEmpty()) {
+            displayRole = uiMode; // Если он обычный user, смотрим на его uiMode
+        }
 
-        // Настраиваем текст и цвет в зависимости от серверного названия
-        if (role.equals("admin_level_2")) {
+        // --- МАГИЯ КНОПОК (ПОКАЗЫВАЕМ НУЖНУЮ) ---
+        if (isDeleteMode) {
+            // Режим организации: показываем корзину, прячем карандаш
+            holder.btnEdit.setVisibility(View.GONE);
+            holder.btnDelete.setVisibility(View.VISIBLE);
+
+            // Клик вешаем на корзину
+            holder.btnDelete.setOnClickListener(v -> {
+                if (listener != null) listener.onActionClick(user);
+            });
+        } else {
+            // Режим общего списка юзеров: показываем карандаш, прячем корзину
+            holder.btnEdit.setVisibility(View.VISIBLE);
+            holder.btnDelete.setVisibility(View.GONE);
+
+            // Клик вешаем на карандаш
+            holder.btnEdit.setOnClickListener(v -> {
+                if (listener != null) listener.onActionClick(user);
+            });
+        }
+
+        // Настраиваем текст и цвет в зависимости от финальной роли
+        if (displayRole.equals("admin_level_2") || displayRole.equals("global_admin")) {
             holder.tvUserRole.setText("GLOBAL ADMIN");
             applyColors(holder, "#F3E8FF", "#9333EA"); // Фиолетовый
 
-        } else if (role.equals("admin_level_1")) {
+        } else if (displayRole.equals("local_admin") || displayRole.equals("admin_level_1")) {
             holder.tvUserRole.setText("LOCAL ADMIN");
             applyColors(holder, "#EFF6FF", "#3B82F6"); // Синий
 
-        } else if (role.equals("teacher")) {
-            holder.tvUserRole.setText("ПРЕПОДАВАТЕЛЬ"); // или TEACHER
+        } else if (displayRole.equals("teacher")) {
+            holder.tvUserRole.setText("ПРЕПОДАВАТЕЛЬ");
             applyColors(holder, "#FFF7ED", "#EA580C"); // Оранжевый
 
-        } else if (role.equals("student") || role.equals("user")) {
+        } else {
+            // Для student, user или если вообще пусто
             holder.tvUserRole.setText("СТУДЕНТ");
             applyColors(holder, "#F1F5F9", "#64748B"); // Серый
-
-        } else {
-            // Если роль вообще пустая или неизвестная
-            holder.tvUserRole.setText("БЕЗ РОЛИ");
-            applyColors(holder, "#FEE2E2", "#EF4444"); // Красный
         }
 
         // 3. Клик по кнопке редактирования
         holder.btnEdit.setOnClickListener(v -> {
             if (listener != null) {
-                listener.onEditClick(user);
+                listener.onActionClick(user);
             }
         });
     }
@@ -108,7 +132,9 @@ public class UsersAdapter extends RecyclerView.Adapter<UsersAdapter.UserViewHold
 
     public static class UserViewHolder extends RecyclerView.ViewHolder {
         TextView tvInitials, tvUserName, tvUserEmail, tvUserRole;
-        MaterialCardView cardAvatar, cardRoleBadge, btnEdit;
+        MaterialCardView cardAvatar, cardRoleBadge;
+        View btnEdit; // Твоя кнопка редактирования (карандаш)
+        View btnDelete; // <-- ДОБАВИЛИ ТВОЮ КОРЗИНУ
 
         public UserViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -119,6 +145,7 @@ public class UsersAdapter extends RecyclerView.Adapter<UsersAdapter.UserViewHold
             cardAvatar = itemView.findViewById(R.id.cardAvatar);
             cardRoleBadge = itemView.findViewById(R.id.cardRoleBadge);
             btnEdit = itemView.findViewById(R.id.btnEdit);
+            btnDelete = itemView.findViewById(R.id.btnDelete); // <-- НАХОДИМ ЕЁ ПО ID
         }
     }
 }

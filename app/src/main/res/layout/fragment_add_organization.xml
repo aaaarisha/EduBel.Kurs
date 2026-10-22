@@ -81,8 +81,9 @@
                 <com.google.android.material.textfield.TextInputEditText
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:id="@+id/etOrgName"
                     android:inputType="text"
-                    android:text="Vitebsk Tech School"
+                    android:text=""
                     android:textColor="#0F172A"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -105,8 +106,9 @@
                 <com.google.android.material.textfield.TextInputEditText
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:id="@+id/etOrgCity"
                     android:inputType="text"
-                    android:text="Витебск"
+                    android:text=""
                     android:textColor="#0F172A"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -130,7 +132,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textPostalAddress"
-                    android:text="ул. Короткевича, 3"
+                    android:id="@+id/etOrgAddress"
+                    android:text=""
                     android:textColor="#0F172A"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -150,10 +153,11 @@
                 app:hintTextColor="#94A3B8">
 
                 <AutoCompleteTextView
+                    android:id="@+id/actvAdminEmail"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="none"
-                    android:text="admin@vts.by"
+                    android:inputType="textEmailAddress"
+                    android:popupBackground="#FFFFFF"
                     android:textColor="#0F172A"
                     android:textSize="14sp"
                     android:textStyle="bold" />

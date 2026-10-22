@@ -45,7 +45,8 @@ public class SuperAdminDashboardActivity extends AppCompatActivity {
         });
 
         tabOrganizations.setOnClickListener(v -> {
-            Toast.makeText(this, "Организации", Toast.LENGTH_SHORT).show();
+            loadFragment(new SuperAdminOrganizationsFragment());
+            selectTab(1);
             selectTab(2);
         });
 
@@ -67,8 +68,8 @@ public class SuperAdminDashboardActivity extends AppCompatActivity {
         });
 
         tabSettings.setOnClickListener(v -> {
-            Toast.makeText(this, "Настройки", Toast.LENGTH_SHORT).show();
-            selectTab(5);
+            loadFragment(new SuperAdminSettingsFragment());
+            selectTab(5);;
         });
     }
 
