@@ -64,6 +64,14 @@ public class SuperAdminUsersFragment extends Fragment {
         btnFilterTeachers = view.findViewById(R.id.btnFilterTeachers);
         btnFilterStudents = view.findViewById(R.id.btnFilterStudents);
 
+        View chipGlobalAdmins = view.findViewById(R.id.btnFilterGlobal);
+
+        if (getActivity() instanceof GlobalAdminActivity) {
+            if (chipGlobalAdmins != null) {
+                chipGlobalAdmins.setVisibility(View.GONE);
+            }
+        }
+
         // Вешаем слушатели кликов
         if (btnFilterAll != null) btnFilterAll.setOnClickListener(v -> {
             currentRoleFilter = "Все";
@@ -163,7 +171,12 @@ public class SuperAdminUsersFragment extends Fragment {
     private void loadUsers() {
         com.example.edubelkurs.network.EduBelApi api = com.example.edubelkurs.network.ApiClient.getClient().create(com.example.edubelkurs.network.EduBelApi.class);
 
-        api.getAllUsers().enqueue(new retrofit2.Callback<List<UserModel>>() {
+        String currentRole = "super_admin"; // По умолчанию
+        if (getActivity() instanceof GlobalAdminActivity) {
+            currentRole = "global_admin";
+        }
+
+        api.getAllUsers(currentRole).enqueue(new retrofit2.Callback<List<UserModel>>() {
             @Override
             public void onResponse(retrofit2.Call<List<UserModel>> call, retrofit2.Response<List<UserModel>> response) {
                 if (response.isSuccessful() && response.body() != null) {

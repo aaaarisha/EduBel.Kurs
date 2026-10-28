@@ -76,6 +76,15 @@ public class LoginActivity extends AppCompatActivity {
 
                     Toast.makeText(LoginActivity.this, "Успешный вход!", Toast.LENGTH_SHORT).show();
 
+                    // === НОВЫЙ КОД: СОХРАНЯЕМ ДАННЫЕ ОРГАНИЗАЦИИ ===
+                    android.content.SharedPreferences prefs = getSharedPreferences("AppPrefs", MODE_PRIVATE);
+                    prefs.edit()
+                            .putString("userId", response.body().getUserId()) // <--- Сохраняем ID пользователя
+                            .putString("uiMode", response.body().getUiMode())
+                            .putString("orgId", response.body().getOrganizationId())
+                            .putString("orgName", response.body().getOrganizationName())
+                            .apply();
+
                     // === 1. ПРОВЕРКА ВЫСШИХ ПРАВ (Игнорируем uiMode) ===
                     if ("super_admin".equals(globalRole)) {
                         startActivity(new Intent(LoginActivity.this, SuperAdminDashboardActivity.class));

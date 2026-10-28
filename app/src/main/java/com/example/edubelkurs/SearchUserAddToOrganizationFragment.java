@@ -95,7 +95,13 @@ public class SearchUserAddToOrganizationFragment extends BottomSheetDialogFragme
 
     private void loadAllUsers() {
         EduBelApi api = ApiClient.getClient().create(EduBelApi.class);
-        api.getAllUsers().enqueue(new Callback<List<UserModel>>() {
+
+        String currentRole = "super_admin"; // По умолчанию
+        if (getActivity() instanceof GlobalAdminActivity) {
+            currentRole = "global_admin";
+        }
+
+        api.getAllUsers(currentRole).enqueue(new Callback<List<UserModel>>() {
             @Override
             public void onResponse(Call<List<UserModel>> call, Response<List<UserModel>> response) {
                 if (response.isSuccessful() && response.body() != null) {

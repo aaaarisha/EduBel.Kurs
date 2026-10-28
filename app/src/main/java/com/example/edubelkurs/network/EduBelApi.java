@@ -1,13 +1,19 @@
 package com.example.edubelkurs.network;
 
+import com.example.edubelkurs.models.ActiveOrganizationResponse;
+import com.example.edubelkurs.models.CourseResponse;
+import com.example.edubelkurs.models.CreateCourseRequest;
+import com.example.edubelkurs.models.CreateCourseResponse;
 import com.example.edubelkurs.models.InviteCodeHistoryResponse;
 import com.example.edubelkurs.models.LoginRequest;
 import com.example.edubelkurs.models.LoginResponse;
 import com.example.edubelkurs.models.OrganizationModel;
 import com.example.edubelkurs.models.RegisterRequest;
+import com.example.edubelkurs.models.RoleRequestPayload;
 import com.example.edubelkurs.models.RoleRequestResponse;
 
 import java.util.List;
+import java.util.Map;
 
 import retrofit2.Call;
 import retrofit2.http.Body;
@@ -23,8 +29,13 @@ public interface EduBelApi {
     Call<Object> registerUser(@Body RegisterRequest request);
 
     // Добавь это в интерфейс EduBelApi:
-    @POST("/api/auth/request-role")
-    Call<Object> requestRole(@Body java.util.Map<String, String> payload);
+    // Для первого этапа (Запрос роли у системного админа)
+    @POST("api/auth/request-role")
+    Call<Map<String, String>> requestRole(@Body Map<String, String> payload);
+
+    // Для второго этапа (Запрос в школу у глобального админа)
+    @POST("api/organizations/requests")
+    Call<Map<String, String>> requestOrganizationJoin(@Body RoleRequestPayload payload);
 
     @GET("/api/admin/codes/history") // Убедись, что путь совпадает с бэкендом
     Call<List<InviteCodeHistoryResponse>> getInviteCodesHistory();
@@ -42,10 +53,9 @@ public interface EduBelApi {
     retrofit2.Call<java.util.Map<String, String>> checkApprovedCode(@retrofit2.http.Query("email") String email);
 
     // --- УПРАВЛЕНИЕ ПОЛЬЗОВАТЕЛЯМИ (SUPER ADMIN) ---
-
-    // Получить всех юзеров
+    // Получить всех юзеров (с указанием роли того, кто смотрит)
     @retrofit2.http.GET("/api/admin/users")
-    retrofit2.Call<java.util.List<com.example.edubelkurs.models.UserModel>> getAllUsers();
+    retrofit2.Call<java.util.List<com.example.edubelkurs.models.UserModel>> getAllUsers(@retrofit2.http.Query("viewerRole") String viewerRole);
 
     // Создать юзера (из шторки)
     @retrofit2.http.POST("/api/admin/users")
@@ -114,5 +124,61 @@ public interface EduBelApi {
     // График заявок
     @retrofit2.http.GET("/api/dashboard/requests")
     retrofit2.Call<java.util.List<com.example.edubelkurs.models.RequestsChartModel>> getRequestsChartData();
+
+    // Получить список заявок (Глобальный админ)
+    @retrofit2.http.GET("/api/requests/pending")
+    retrofit2.Call<java.util.List<com.example.edubelkurs.models.PendingRequestModel>> getLocalAdminRequests();
+
+    // Одобрить
+    @retrofit2.http.PATCH("/api/requests/{id}/approve")
+    retrofit2.Call<Void> approveLocalAdminRequest(@retrofit2.http.Path("id") String requestId);
+
+    // Отклонить
+    @retrofit2.http.PATCH("/api/requests/{id}/reject")
+    retrofit2.Call<Void> rejectLocalAdminRequest(@retrofit2.http.Path("id") String requestId);
+
+    // ПОЛУЧИТЬ ПОСЛЕДНИЕ КУРСЫ ОРГАНИЗАЦИИ
+    @GET("api/organizations/{orgId}/courses")
+    Call<List<CourseResponse>> getOrganizationCourses(@Path("orgId") String orgId);
+
+    // СОЗДАТЬ КАРКАС КУРСА
+    @POST("api/organizations/{orgId}/courses")
+    Call<CreateCourseResponse> createCourse(@Path("orgId") String orgId, @Body CreateCourseRequest request);
+
+    // ПОЛУЧИТЬ АКТИВНЫЕ ОРГАНИЗАЦИИ (Для выпадающего списка)
+    @GET("api/organizations/active")
+    Call<List<ActiveOrganizationResponse>> getActiveOrganizations();
+
+    @GET("api/organizations/{orgId}/requests")
+    Call<List<Map<String, String>>> getOrganizationRequests(@Path("orgId") String orgId);
+
+    @POST("api/organizations/{orgId}/requests/{reqId}/approve")
+    Call<Map<String, String>> approveTeacherRequest(@Path("orgId") String orgId, @Path("reqId") String reqId);
+
+    @POST("api/organizations/{orgId}/requests/{reqId}/reject")
+    Call<Map<String, String>> rejectTeacherRequest(@Path("orgId") String orgId, @Path("reqId") String reqId);
+
+    @retrofit2.http.PUT("api/organizations/{orgId}/courses/{courseId}")
+    retrofit2.Call<java.util.Map<String, String>> updateCourse(
+            @retrofit2.http.Path("orgId") String orgId,
+            @retrofit2.http.Path("courseId") String courseId,
+            @retrofit2.http.Body com.example.edubelkurs.models.CreateCourseRequest request
+    );
+
+    @retrofit2.http.DELETE("api/organizations/{orgId}/courses/{courseId}")
+    retrofit2.Call<java.util.Map<String, String>> deleteCourse(
+            @retrofit2.http.Path("orgId") String orgId,
+            @retrofit2.http.Path("courseId") String courseId
+    );
+
+    @retrofit2.http.GET("api/organizations/{orgId}/schedules")
+    retrofit2.Call<java.util.List<com.example.edubelkurs.models.ScheduleResponse>> getSchedules(@retrofit2.http.Path("orgId") String orgId);
+
+    @retrofit2.http.POST("api/organizations/{orgId}/schedules")
+    retrofit2.Call<java.util.Map<String, String>> createSchedule(@retrofit2.http.Path("orgId") String orgId, @retrofit2.http.Body com.example.edubelkurs.models.ScheduleRequest request);
+
+    @retrofit2.http.DELETE("api/organizations/{orgId}/schedules/{scheduleId}")
+    retrofit2.Call<java.util.Map<String, String>> deleteSchedule(@retrofit2.http.Path("orgId") String orgId, @retrofit2.http.Path("scheduleId") String scheduleId);
+
 
 }

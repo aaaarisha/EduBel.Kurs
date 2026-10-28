@@ -63,7 +63,13 @@ public class AddOrganizationFragment extends BottomSheetDialogFragment {
     private void loadUsersForAutocomplete() {
         EduBelApi api = ApiClient.getClient().create(EduBelApi.class);
         // Заменили Map<String, String> на твой UserModel
-        api.getAllUsers().enqueue(new Callback<List<UserModel>>() {
+
+        String currentRole = "super_admin"; // По умолчанию
+        if (getActivity() instanceof GlobalAdminActivity) {
+            currentRole = "global_admin";
+        }
+
+        api.getAllUsers(currentRole).enqueue(new Callback<List<UserModel>>() {
             @Override
             public void onResponse(Call<List<UserModel>> call, Response<List<UserModel>> response) {
                 if (response.isSuccessful() && response.body() != null) {

@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView
+<!-- ДОБАВЛЯЕМ FRAMELAYOUT В КОРЕНЬ -->
+<FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
+    android:layout_height="wrap_content"> <!-- Растягивается под CardStackView -->
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
     android:layout_marginHorizontal="10dp"
     android:layout_marginBottom="12dp"
     app:cardBackgroundColor="#FFFFFF"
@@ -62,7 +68,7 @@
                 tools:text="Марина Литвин" />
 
             <TextView
-                android:id="@+id/tvUserRole"
+                android:id="@+id/tvUserPosition"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
@@ -153,4 +159,6 @@
         </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-</com.google.android.material.card.MaterialCardView>
+    </com.google.android.material.card.MaterialCardView>
+
+</FrameLayout>

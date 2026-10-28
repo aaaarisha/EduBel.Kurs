@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC"
+    android:orientation="vertical"
+    android:paddingTop="36dp">
+
+    <!-- Новая шапка по макету -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="24dp"
+        android:paddingBottom="16dp">
+
+        <TextView
+            android:id="@+id/tvModerationLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ЗАЯВКИ НА ДОСТУП"
+            android:textColor="#2563EB"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvQueueTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Очередь модерации"
+            android:textColor="#000000"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvModerationLabel" />
+
+        <!-- Синий бейдж счетчика -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/badgeQueueCount"
+            android:layout_width="28dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="8dp"
+            app:cardBackgroundColor="#2563EB"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:layout_constraintBottom_toBottomOf="@id/tvQueueTitle"
+            app:layout_constraintStart_toEndOf="@id/tvQueueTitle"
+            app:layout_constraintTop_toTopOf="@id/tvQueueTitle">
+
+            <TextView
+                android:id="@+id/tvQueueCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="2"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </com.google.android.material.card.MaterialCardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Вертикальный список заявок (оставлен без изменений) -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvFullRequestsList"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingTop="8dp"
+        android:paddingBottom="100dp" />
+
+</LinearLayout>

@@ -219,9 +219,9 @@ public class AdminCodeDialog extends BottomSheetDialogFragment {
             rolePayload.put("userId", userId);
             rolePayload.put("requestedRole", activity.registrationData.requestedRole != null ? activity.registrationData.requestedRole : "admin_level_2");
 
-            api.requestRole(rolePayload).enqueue(new retrofit2.Callback<Object>() {
+            api.requestRole(rolePayload).enqueue(new retrofit2.Callback<java.util.Map<String, String>>() {
                 @Override
-                public void onResponse(retrofit2.Call<Object> call, retrofit2.Response<Object> response) {
+                public void onResponse(retrofit2.Call<java.util.Map<String, String>> call, retrofit2.Response<java.util.Map<String, String>> response) {
                     if (response.isSuccessful()) {
                         Toast.makeText(getContext(), "Заявка отправлена! Ожидайте подтверждения.", Toast.LENGTH_LONG).show();
 
@@ -236,7 +236,7 @@ public class AdminCodeDialog extends BottomSheetDialogFragment {
                 }
 
                 @Override
-                public void onFailure(retrofit2.Call<Object> call, Throwable t) {
+                public void onFailure(retrofit2.Call<java.util.Map<String, String>> call, Throwable t) {
                     Toast.makeText(getContext(), "Ошибка отправки: " + t.getMessage(), Toast.LENGTH_SHORT).show();
                 }
             });

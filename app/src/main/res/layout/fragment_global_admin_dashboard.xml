@@ -129,6 +129,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:id="@+id/tvTotalUsers"
                         android:text="48 921"
                         android:textColor="#000000"
                         android:textSize="22sp"
@@ -172,6 +173,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:id="@+id/tvTotalOrgs"
                         android:text="312"
                         android:textColor="#000000"
                         android:textSize="22sp"
@@ -268,68 +270,16 @@
                 </com.google.android.material.card.MaterialCardView>
 
                 <!-- Контейнер для столбчатого графика -->
-                <LinearLayout
+                <!-- Контейнер для столбчатого графика -->
+                <com.github.mikephil.charting.charts.BarChart
+                    android:id="@+id/barChartOrgs"
                     android:layout_width="match_parent"
-                    android:layout_height="70dp"
-                    android:layout_marginHorizontal="24dp"
-                    android:layout_marginTop="1dp"
-                    android:gravity="bottom"
-                    android:orientation="horizontal"
-                    android:weightSum="7"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="16dp"
+                    app:layout_constraintTop_toBottomOf="@+id/tvOrgGrowth"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/tvOrgGrowth">
-
-                    <!-- Используем drawables для правильного скругления и отступы marginEnd -->
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="35dp"
-                        android:layout_marginEnd="12dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_bar_inactive" />
-
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="55dp"
-                        android:layout_marginEnd="12dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_bar_inactive" />
-
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="25dp"
-                        android:layout_marginEnd="12dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_bar_inactive" />
-
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="65dp"
-                        android:layout_marginEnd="12dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_bar_active" />
-
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="40dp"
-                        android:layout_marginEnd="12dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_bar_inactive" />
-
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="70dp"
-                        android:layout_marginEnd="12dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_bar_active" />
-
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="45dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_bar_inactive" />
-                </LinearLayout>
+                    app:layout_constraintEnd_toEndOf="parent" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -338,6 +288,7 @@
 
         <!-- Лента заявок: Заголовок и счетчик -->
         <LinearLayout
+            android:id="@+id/layoutRequestsHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
@@ -363,9 +314,10 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:id="@+id/tvRequestsBadgeCount"
                     android:paddingHorizontal="8dp"
                     android:paddingVertical="2dp"
-                    android:text="18"
+                    android:text=""
                     android:textColor="#FFFFFF"
                     android:textSize="10sp"
                     android:textStyle="bold" />
@@ -387,7 +339,7 @@
             android:id="@+id/tvSwipeHint"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="-20dp"
             android:gravity="center"
             android:text="Свайп влево — отклонить · вправо — одобрить"
             android:textColor="#92A1B8"

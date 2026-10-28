@@ -35,7 +35,6 @@
         app:strokeColor="#E2E8F0"
         app:strokeWidth="1dp">
 
-        <!-- Внутренний контейнер меню -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -43,97 +42,68 @@
             android:orientation="horizontal"
             android:paddingHorizontal="12dp">
 
-            <!-- 1. Вкладка Дашборд (Активная: Синий фон, иконка + текст) -->
+            <!-- 1. Дашборд -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/navDashboard"
                 android:layout_width="wrap_content"
                 android:layout_height="48dp"
-                android:clickable="true"
-                android:focusable="true"
                 app:cardBackgroundColor="#2563EB"
                 app:cardCornerRadius="24dp"
                 app:cardElevation="0dp"
                 app:strokeWidth="0dp">
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="20dp">
-
-                    <!-- Заглушка иконки дашборда -->
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:src="@drawable/ic_home_example"
-                        app:tint="#FFFFFF" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:text="Дашборд"
-                        android:textColor="#FFFFFF"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center" android:paddingHorizontal="20dp">
+                    <ImageView android:id="@+id/iconDashboard" android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_home_example" app:tint="#FFFFFF" />
+                    <TextView android:id="@+id/textDashboard" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Дашборд" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- 2. Вкладка Организации (Неактивная: Только серая иконка) -->
-            <!-- layout_weight="1" равномерно распределит оставшееся пространство между неактивными кнопками -->
-            <FrameLayout
+            <!-- 2. Организации -->
+            <com.google.android.material.card.MaterialCardView
                 android:id="@+id/navOrganizations"
                 android:layout_width="0dp"
-                android:layout_height="match_parent"
+                android:layout_height="48dp"
                 android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="true"
-                tools:ignore="SpeakableTextPresentCheck">
+                app:cardBackgroundColor="@android:color/transparent"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_gravity="center" android:gravity="center" android:paddingHorizontal="20dp">
+                    <ImageView android:id="@+id/iconOrganizations" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_building_example" app:tint="#64748B" />
+                    <TextView android:id="@+id/textOrganizations" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Организации" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/ic_building_example"
-                    app:tint="#64748B" />
-            </FrameLayout>
-
-            <!-- 3. Вкладка Юзеры (Неактивная) -->
-            <FrameLayout
+            <!-- 3. Пользователи -->
+            <com.google.android.material.card.MaterialCardView
                 android:id="@+id/navUsers"
                 android:layout_width="0dp"
-                android:layout_height="match_parent"
+                android:layout_height="48dp"
                 android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="true"
-                tools:ignore="SpeakableTextPresentCheck">
+                app:cardBackgroundColor="@android:color/transparent"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_gravity="center" android:gravity="center" android:paddingHorizontal="20dp">
+                    <ImageView android:id="@+id/iconUsers" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_staff_example" app:tint="#64748B" />
+                    <TextView android:id="@+id/textUsers" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Юзеры" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/ic_staff_example"
-                    app:tint="#64748B" />
-            </FrameLayout>
-
-            <!-- 4. Вкладка Настройки (Неактивная) -->
-            <FrameLayout
+            <!-- 4. Настройки -->
+            <com.google.android.material.card.MaterialCardView
                 android:id="@+id/navSettings"
                 android:layout_width="0dp"
-                android:layout_height="match_parent"
+                android:layout_height="48dp"
                 android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="true"
-                tools:ignore="SpeakableTextPresentCheck">
-
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/ic_settings_example"
-                    app:tint="#64748B" />
-            </FrameLayout>
+                app:cardBackgroundColor="@android:color/transparent"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_gravity="center" android:gravity="center" android:paddingHorizontal="20dp">
+                    <ImageView android:id="@+id/iconSettings" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_settings_example" app:tint="#64748B" />
+                    <TextView android:id="@+id/textSettings" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Настройки" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
