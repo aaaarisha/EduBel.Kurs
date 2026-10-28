@@ -180,5 +180,12 @@ public interface EduBelApi {
     @retrofit2.http.DELETE("api/organizations/{orgId}/schedules/{scheduleId}")
     retrofit2.Call<java.util.Map<String, String>> deleteSchedule(@retrofit2.http.Path("orgId") String orgId, @retrofit2.http.Path("scheduleId") String scheduleId);
 
+    @retrofit2.http.PUT("api/organizations/{orgId}/schedules/{scheduleId}")
+    retrofit2.Call<java.util.Map<String, String>> updateSchedule(
+            @retrofit2.http.Path("orgId") String orgId,
+            @retrofit2.http.Path("scheduleId") String scheduleId,
+            @retrofit2.http.Body com.example.edubelkurs.models.ScheduleRequest request
+    );
+
 
 }

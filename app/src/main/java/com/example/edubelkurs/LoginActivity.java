@@ -71,19 +71,42 @@ public class LoginActivity extends AppCompatActivity {
 
                 if (response.isSuccessful() && response.body() != null) {
                     String globalRole = response.body().getRole();
-                    String uiMode = response.body().getUiMode(); // Обязательно добавь геттер в LoginResponse
+                    String uiMode = response.body().getUiMode();
                     String requestStatus = response.body().getRequestStatus();
+
+                    // === 1. ДОСТАЕМ И СКЛЕИВАЕМ ИМЯ ИЗ ОТВЕТА ===
+                    String name = response.body().getName();
+                    String surname = response.body().getSurname();
+
+                    String fullName = "";
+                    if (name != null && !name.isEmpty()) fullName += name;
+                    if (surname != null && !surname.isEmpty()) fullName += " " + surname;
+
+                    // Если с бэкенда пришла пустота, ставим заглушку
+                    if (fullName.trim().isEmpty()) {
+                        fullName = "Администратор";
+                    }
 
                     Toast.makeText(LoginActivity.this, "Успешный вход!", Toast.LENGTH_SHORT).show();
 
-                    // === НОВЫЙ КОД: СОХРАНЯЕМ ДАННЫЕ ОРГАНИЗАЦИИ ===
+                    // === 2. СОХРАНЯЕМ ВСЁ В SharedPreferences ===
                     android.content.SharedPreferences prefs = getSharedPreferences("AppPrefs", MODE_PRIVATE);
                     prefs.edit()
-                            .putString("userId", response.body().getUserId()) // <--- Сохраняем ID пользователя
+                            .putString("userId", response.body().getUserId())
                             .putString("uiMode", response.body().getUiMode())
                             .putString("orgId", response.body().getOrganizationId())
                             .putString("orgName", response.body().getOrganizationName())
+                            .putString("userName", fullName.trim()) // <--- ВОТ ТУТ МЫ СОХРАНЯЕМ ИМЯ
                             .apply();
+
+                    // === 1. ПРОВЕРКА ВЫСШИХ ПРАВ (Игнорируем uiMode) ===
+                    if ("super_admin".equals(globalRole)) {
+                        startActivity(new Intent(LoginActivity.this, SuperAdminDashboardActivity.class));
+                        finish();
+                        return;
+                    }
+
+                    // ... дальше идет твой старый код с проверками admin_level_2 и т.д. ...
 
                     // === 1. ПРОВЕРКА ВЫСШИХ ПРАВ (Игнорируем uiMode) ===
                     if ("super_admin".equals(globalRole)) {

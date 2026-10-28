@@ -52,6 +52,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:id="@+id/tvUserName"
                     android:text="Ирина Барановская"
                     android:textColor="#0A1425"
                     android:textSize="17sp"
@@ -120,6 +121,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:id="@+id/tvStudentsCount"
                         android:text="1 148"
                         android:textColor="#0A1425"
                         android:textSize="22sp"
@@ -162,6 +164,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:id="@+id/tvTeachersCount"
                         android:text="64"
                         android:textColor="#0A1425"
                         android:textSize="23sp"
@@ -195,6 +198,7 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/tvViewAllCourses"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Все"

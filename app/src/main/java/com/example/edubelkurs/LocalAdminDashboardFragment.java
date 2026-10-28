@@ -86,6 +86,13 @@ public class LocalAdminDashboardFragment extends Fragment {
         String savedOrgId = prefs.getString("orgId", null);
         String savedOrgName = prefs.getString("orgName", null);
 
+        // Находим TextView для имени и устанавливаем текст
+        String userName = prefs.getString("userName", "Администратор");
+        TextView tvUserName = view.findViewById(R.id.tvUserName); // УБЕДИСЬ ЧТО ДОБАВИЛ ID В XML
+        if (tvUserName != null) {
+            tvUserName.setText(userName);
+        }
+
         if (savedOrgId != null && savedOrgName != null) {
             // Админ уже привязан к организации
             tvOrgNameHeader.setText("ОРГАНИЗАЦИЯ \"" + savedOrgName.toUpperCase() + "\"");
@@ -114,6 +121,24 @@ public class LocalAdminDashboardFragment extends Fragment {
                         .replace(R.id.fragmentContainer, new LocalAdminRequestsFragment())
                         .addToBackStack(null)
                         .commit();
+            });
+        }
+
+        // Обработка клика "Все" для перехода к списку курсов
+        TextView tvViewAllCourses = view.findViewById(R.id.tvViewAllCourses);
+        if (tvViewAllCourses != null) {
+            tvViewAllCourses.setOnClickListener(v -> {
+                if (getActivity() instanceof LocalAdminActivity) {
+                    LocalAdminActivity activity = (LocalAdminActivity) getActivity();
+
+                    // 1. Меняем сам фрагмент на экране
+                    activity.getSupportFragmentManager().beginTransaction()
+                            .replace(R.id.fragmentContainer, new LocalOrganisationCoursesFragment())
+                            .commit();
+
+                    // 2. Перекрашиваем кнопку в нижней панели на "Организация"
+                    activity.selectNavItem(R.id.navOrganizations);
+                }
             });
         }
 
@@ -168,6 +193,8 @@ public class LocalAdminDashboardFragment extends Fragment {
         // Загружаем заявки ТОЛЬКО ПОСЛЕ того, как инициализировали CardStackView
         if (savedOrgId != null) {
             loadRequests(savedOrgId, csvRequestsFeed);
+            loadStats(savedOrgId); // <-- Добавляем вызов
+            loadLatestCourses(savedOrgId);
         }
     }
 
@@ -213,6 +240,67 @@ public class LocalAdminDashboardFragment extends Fragment {
             @Override
             public void onFailure(retrofit2.Call<java.util.List<java.util.Map<String, String>>> call, Throwable t) {
                 android.widget.Toast.makeText(getContext(), "Ошибка загрузки заявок", android.widget.Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void loadStats(String orgId) {
+        com.example.edubelkurs.network.EduBelApi api = com.example.edubelkurs.network.ApiClient.getClient().create(com.example.edubelkurs.network.EduBelApi.class);
+        api.getOrganizationMembers(orgId).enqueue(new retrofit2.Callback<java.util.List<com.example.edubelkurs.models.UserModel>>() {
+            @Override
+            public void onResponse(retrofit2.Call<java.util.List<com.example.edubelkurs.models.UserModel>> call, retrofit2.Response<java.util.List<com.example.edubelkurs.models.UserModel>> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    int studentsCount = 0;
+                    int teachersCount = 0;
+
+                    for (com.example.edubelkurs.models.UserModel member : response.body()) {
+                        if ("student".equals(member.getUiMode())) {
+                            studentsCount++;
+                        } else if ("teacher".equals(member.getUiMode())) {
+                            teachersCount++;
+                        }
+                    }
+
+                    // Находим TextView и обновляем счетчики
+                    // ВНИМАНИЕ: Нужно добавить эти ID в XML
+                    TextView tvStudentsCount = getView().findViewById(R.id.tvStudentsCount);
+                    TextView tvTeachersCount = getView().findViewById(R.id.tvTeachersCount);
+
+                    if (tvStudentsCount != null) tvStudentsCount.setText(String.valueOf(studentsCount));
+                    if (tvTeachersCount != null) tvTeachersCount.setText(String.valueOf(teachersCount));
+                }
+            }
+
+            @Override
+            public void onFailure(retrofit2.Call<java.util.List<com.example.edubelkurs.models.UserModel>> call, Throwable t) {
+                android.widget.Toast.makeText(getContext(), "Не удалось загрузить статистику", android.widget.Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void loadLatestCourses(String orgId) {
+        com.example.edubelkurs.network.EduBelApi api = com.example.edubelkurs.network.ApiClient.getClient().create(com.example.edubelkurs.network.EduBelApi.class);
+        api.getOrganizationCourses(orgId).enqueue(new retrofit2.Callback<java.util.List<com.example.edubelkurs.models.CourseResponse>>() {
+            @Override
+            public void onResponse(retrofit2.Call<java.util.List<com.example.edubelkurs.models.CourseResponse>> call, retrofit2.Response<java.util.List<com.example.edubelkurs.models.CourseResponse>> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    java.util.List<com.example.edubelkurs.models.CourseResponse> allCourses = response.body();
+
+                    int limit = Math.min(allCourses.size(), 5);
+                    java.util.List<com.example.edubelkurs.models.CourseResponse> latestCourses = allCourses.subList(0, limit);
+
+                    androidx.recyclerview.widget.RecyclerView rvLatestCourses = getView().findViewById(R.id.rvLatestCourses);
+                    if (rvLatestCourses != null) {
+                        // Используем наш НОВЫЙ адаптер для дашборда!
+                        com.example.edubelkurs.adapters.DashboardCoursesAdapter adapter = new com.example.edubelkurs.adapters.DashboardCoursesAdapter(latestCourses);
+                        rvLatestCourses.setAdapter(adapter);
+                    }
+                }
+            }
+
+            @Override
+            public void onFailure(retrofit2.Call<java.util.List<com.example.edubelkurs.models.CourseResponse>> call, Throwable t) {
+                // Ошибка загрузки
             }
         });
     }

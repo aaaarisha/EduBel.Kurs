@@ -48,7 +48,7 @@ public class LocalAdminActivity extends AppCompatActivity {
         });
     }
 
-    private void selectNavItem(int activeId) {
+    public void selectNavItem(int activeId) {
         android.view.ViewGroup navContainer = findViewById(R.id.bottomNavCard);
         android.transition.TransitionManager.beginDelayedTransition(navContainer, new android.transition.AutoTransition());
 

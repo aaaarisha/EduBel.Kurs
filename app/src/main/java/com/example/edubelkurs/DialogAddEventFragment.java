@@ -37,6 +37,7 @@ public class DialogAddEventFragment extends BottomSheetDialogFragment {
     private String selectedCourseId = null;
     private String selectedTeacherId = null;
     private String orgId;
+    private String editScheduleId = null;
 
     // Списки для хранения загруженных данных
     private List<CourseResponse> coursesList = new ArrayList<>();
@@ -76,26 +77,83 @@ public class DialogAddEventFragment extends BottomSheetDialogFragment {
         android.widget.EditText etEventName = view.findViewById(R.id.etEventName);
         android.widget.EditText etLocation = view.findViewById(R.id.etLocation);
 
+        // 1. ЗАПОЛНЯЕМ ПОЛЯ ПРИ ОТКРЫТИИ ШТОРКИ (ЕСЛИ ЭТО РЕДАКТИРОВАНИЕ)
+        Bundle args = getArguments();
+        if (args != null && args.containsKey("scheduleId")) {
+            editScheduleId = args.getString("scheduleId");
+
+            // Подставляем текст
+            etEventName.setText(args.getString("title"));
+            etLocation.setText(args.getString("room"));
+            tvCourse.setText(args.getString("courseTitle"));
+            tvTeacher.setText(args.getString("teacherName"));
+
+            // Восстанавливаем скрытые ID для отправки на бэкенд
+            selectedCourseId = args.getString("courseId");
+            selectedTeacherId = args.getString("teacherId");
+
+            // Парсим дату и время из ISO-формата
+            String startFull = args.getString("startTime");
+            String endFull = args.getString("endTime");
+            if (startFull != null && startFull.contains("T")) {
+                tvDate.setText(startFull.split("T")[0]);
+                tvStartTime.setText(startFull.split("T")[1].substring(0, 5));
+            }
+            if (endFull != null && endFull.contains("T")) {
+                tvEndTime.setText(endFull.split("T")[1].substring(0, 5));
+            }
+
+            // Меняем текст существующей кнопки без пересоздания переменной
+            btnSchedule.setText("Сохранить изменения");
+        }
+
+        // 2. ОТПРАВЛЯЕМ ДАННЫЕ ПРИ КЛИКЕ
         btnSchedule.setOnClickListener(v -> {
-            String title = etEventName.getText().toString();
-            String date = tvDate.getText().toString(); // Ожидаем YYYY-MM-DD из DatePickerDialog
+            String title = etEventName.getText().toString().trim();
+            String date = tvDate.getText().toString();
             String startTime = tvStartTime.getText().toString();
             String endTime = tvEndTime.getText().toString();
+            String location = etLocation.getText().toString().trim();
 
-            // Формируем полные timestamp-строки для Ktor
-            String startTimestamp = date + "T" + startTime + ":00";
-            String endTimestamp = date + "T" + endTime + ":00";
-
-            // Место: если поле пустое, считаем что это онлайн
-            String location = etLocation.getText().toString();
-            if (location.isEmpty()) location = "Онлайн";
-
-            if (selectedCourseId == null || title.isEmpty()) {
-                Toast.makeText(getContext(), "Заполните название и выберите курс", Toast.LENGTH_SHORT).show();
+            // === 1. ВАЛИДАЦИЯ ПУСТЫХ ПОЛЕЙ ===
+            if (title.isEmpty()) {
+                android.widget.Toast.makeText(getContext(), "Введите название мероприятия", android.widget.Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if (selectedCourseId == null) {
+                android.widget.Toast.makeText(getContext(), "Выберите курс из списка", android.widget.Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            // Собираем объект запроса
+            // === 2. ВАЛИДАЦИЯ ВРЕМЕНИ (Конец должен быть позже начала) ===
+            try {
+                String[] startParts = startTime.split(":");
+                String[] endParts = endTime.split(":");
+
+                int startMins = Integer.parseInt(startParts[0]) * 60 + Integer.parseInt(startParts[1]);
+                int endMins = Integer.parseInt(endParts[0]) * 60 + Integer.parseInt(endParts[1]);
+
+                if (endMins <= startMins) {
+                    android.widget.Toast.makeText(getContext(), "Время окончания должно быть позже начала", android.widget.Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                // Опционально: минимальная длительность занятия — 30 минут
+                if (endMins - startMins < 30) {
+                    android.widget.Toast.makeText(getContext(), "Минимальная длительность занятия — 30 минут", android.widget.Toast.LENGTH_SHORT).show();
+                    return;
+                }
+            } catch (Exception e) {
+                android.widget.Toast.makeText(getContext(), "Пожалуйста, выберите корректное время", android.widget.Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            // === 3. ПОДГОТОВКА ДАННЫХ ДЛЯ ОТПРАВКИ ===
+            String startTimestamp = date + "T" + startTime + ":00";
+            String endTimestamp = date + "T" + endTime + ":00";
+
+            if (location.isEmpty()) location = "Онлайн";
+
             com.example.edubelkurs.models.ScheduleRequest request = new com.example.edubelkurs.models.ScheduleRequest(
                     selectedCourseId,
                     selectedTeacherId,
@@ -105,23 +163,31 @@ public class DialogAddEventFragment extends BottomSheetDialogFragment {
                     location
             );
 
-            // Отправляем на сервер
             EduBelApi api = ApiClient.getClient().create(EduBelApi.class);
-            api.createSchedule(orgId, request).enqueue(new Callback<Map<String, String>>() {
+
+            retrofit2.Callback<java.util.Map<String, String>> callback = new retrofit2.Callback<java.util.Map<String, String>>() {
                 @Override
-                public void onResponse(Call<Map<String, String>> call, Response<Map<String, String>> response) {
+                public void onResponse(retrofit2.Call<java.util.Map<String, String>> call, retrofit2.Response<java.util.Map<String, String>> response) {
                     if (response.isSuccessful()) {
-                        Toast.makeText(getContext(), "Мероприятие создано!", Toast.LENGTH_SHORT).show();
-                        dismiss(); // Закрываем шторку
-                        // Здесь можно отправить сигнал во фрагмент для обновления списка
+                        android.widget.Toast.makeText(getContext(), editScheduleId != null ? "Обновлено!" : "Создано!", android.widget.Toast.LENGTH_SHORT).show();
+                        getParentFragmentManager().setFragmentResult("schedule_updated", new Bundle());
+                        dismiss();
+                    } else {
+                        android.widget.Toast.makeText(getContext(), "Ошибка сервера: " + response.code(), android.widget.Toast.LENGTH_SHORT).show();
                     }
                 }
 
                 @Override
-                public void onFailure(Call<Map<String, String>> call, Throwable t) {
-                    Toast.makeText(getContext(), "Ошибка сети", Toast.LENGTH_SHORT).show();
+                public void onFailure(retrofit2.Call<java.util.Map<String, String>> call, Throwable t) {
+                    android.widget.Toast.makeText(getContext(), "Ошибка сети", android.widget.Toast.LENGTH_SHORT).show();
                 }
-            });
+            };
+
+            if (editScheduleId != null) {
+                api.updateSchedule(orgId, editScheduleId, request).enqueue(callback);
+            } else {
+                api.createSchedule(orgId, request).enqueue(callback);
+            }
         });
 
     }

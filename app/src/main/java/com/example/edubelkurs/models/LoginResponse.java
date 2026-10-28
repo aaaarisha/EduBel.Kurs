@@ -8,6 +8,8 @@ public class LoginResponse {
     private String uiMode;
     private  String organizationId;
     private  String organizationName;
+    private String name;    // Добавить!
+    private String surname;
 
     public String getToken() {
         return token;
@@ -26,6 +28,9 @@ public class LoginResponse {
     public String getOrganizationId(){return organizationId;}
 
     public  String getOrganizationName(){return  organizationName;}
+
+    public  String  getName(){return name;}
+    public  String getSurname(){return  surname;}
 
     public String getUiMode() {
         return  uiMode;
