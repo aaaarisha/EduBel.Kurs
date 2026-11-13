@@ -80,5 +80,18 @@
             app:tint="#94A3B8"
             tools:ignore="SpeakableTextPresentCheck,TouchTargetSizeCheck" />
 
+        <!-- Кнопка удаления (Крестик/Корзина) -->
+        <ImageView
+            android:id="@+id/ivDeleteItem"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginStart="12dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:src="@drawable/trash"
+            app:tint="#EF4444"
+            android:visibility="gone" /> <!-- Будем показывать только в режиме редактирования -->
+
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="48dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <!-- Иконка статуса (Галочка, Play, Замок) -->
+    <!-- В Java-коде ты сможешь менять:
+         - src (саму иконку icon_lock_close и stop_play_owle и pause)
+         - app:tint (ее цвет: зеленый, синий, серый) -->
+    <ImageView
+        android:id="@+id/ivLessonStatusIcon"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_marginStart="8dp"
+        android:src="@drawable/ic_check_example"
+        app:tint="#10B981" />
+
+    <!-- Название урока -->
+    <!-- В Java-коде меняй textColor:
+         #0F172A - для обычного урока
+         #64748B - для заблокированного (как тест) -->
+    <TextView
+        android:id="@+id/tvLessonName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="1.1 Структура HTML-документа"
+        android:textColor="#0F172A"
+        android:textSize="14sp" />
+
+    <!-- Продолжительность урока -->
+    <TextView
+        android:id="@+id/tvLessonDuration"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="8dp"
+        android:text="12:40"
+        android:textColor="#64748B"
+        android:textSize="12sp" />
+
+</LinearLayout>

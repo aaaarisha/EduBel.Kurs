@@ -18,4 +18,6 @@ public class ScheduleResponse {
     public String getStartTime() { return startTime; }
     public String getEndTime() { return endTime; }
     public String getRoomNumber() { return roomNumber; }
+    public  String getTeacherId(){return teacherId;}
+    public  String getCourseId(){return courseId;}
 }

@@ -17,14 +17,16 @@ public class ScheduleAdapter extends RecyclerView.Adapter<ScheduleAdapter.Schedu
 
     private final List<ScheduleResponse> schedules;
     private final OnScheduleActionListener listener;
+    private String userRole;
 
     public interface OnScheduleActionListener {
         void onEditClick(ScheduleResponse schedule);
         void onDeleteClick(ScheduleResponse schedule);
     }
 
-    public ScheduleAdapter(List<ScheduleResponse> schedules, OnScheduleActionListener listener) {
+    public ScheduleAdapter(List<ScheduleResponse> schedules, String userRole, OnScheduleActionListener listener) {
         this.schedules = schedules;
+        this.userRole = userRole;
         this.listener = listener;
     }
 
@@ -39,20 +41,16 @@ public class ScheduleAdapter extends RecyclerView.Adapter<ScheduleAdapter.Schedu
     public void onBindViewHolder(@NonNull ScheduleViewHolder holder, int position) {
         ScheduleResponse schedule = schedules.get(position);
 
-        // Парсим время из формата 2026-10-02T18:00:00 -> 18:00
         String startTime = formatTime(schedule.getStartTime());
         String endTime = formatTime(schedule.getEndTime());
         holder.tvTime.setText(startTime + " - " + endTime);
 
-        // Название курса и урока
         holder.tvCourseTitle.setText(schedule.getLessonTitle());
 
-        // Детали (Преподаватель и Место)
         String teacherName = schedule.getTeacherName() != null ? schedule.getTeacherName() : "Преподаватель не назначен";
         String room = schedule.getRoomNumber() != null ? schedule.getRoomNumber() : "Онлайн";
         holder.tvDetails.setText(teacherName + " • " + room);
 
-        // Обработка кликов
         holder.btnEdit.setOnClickListener(v -> {
             if (listener != null) listener.onEditClick(schedule);
         });
@@ -60,6 +58,17 @@ public class ScheduleAdapter extends RecyclerView.Adapter<ScheduleAdapter.Schedu
         holder.btnDelete.setOnClickListener(v -> {
             if (listener != null) listener.onDeleteClick(schedule);
         });
+
+        // ИСПОЛЬЗУЕМ INVISIBLE, ЧТОБЫ НЕ СЛОМАТЬ ВЕРСТКУ КАРТОЧКИ!
+        if ("local_admin".equals(userRole)) {
+            holder.btnEdit.setVisibility(View.VISIBLE);
+            holder.btnDelete.setVisibility(View.VISIBLE);
+        } else {
+            holder.btnEdit.setVisibility(View.INVISIBLE);
+            holder.btnDelete.setVisibility(View.INVISIBLE);
+        }
+
+
     }
 
     @Override
@@ -67,12 +76,11 @@ public class ScheduleAdapter extends RecyclerView.Adapter<ScheduleAdapter.Schedu
         return schedules.size();
     }
 
-    // Вспомогательный метод для обрезки T и секунд из ISO-даты
     private String formatTime(String dateTime) {
         if (dateTime != null && dateTime.contains("T")) {
-            String timePart = dateTime.split("T")[1]; // Берем часть после T
+            String timePart = dateTime.split("T")[1];
             if (timePart.length() >= 5) {
-                return timePart.substring(0, 5); // Берем только ЧЧ:ММ
+                return timePart.substring(0, 5);
             }
         }
         return dateTime;

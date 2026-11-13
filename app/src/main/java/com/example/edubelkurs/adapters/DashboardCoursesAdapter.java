@@ -13,9 +13,15 @@ import java.util.List;
 public class DashboardCoursesAdapter extends RecyclerView.Adapter<DashboardCoursesAdapter.CourseViewHolder> {
 
     private final List<CourseResponse> courses;
+    private OnCourseClickListener listener;
 
-    public DashboardCoursesAdapter(List<CourseResponse> courses) {
+    public DashboardCoursesAdapter(List<CourseResponse> courses, OnCourseClickListener listener) {
         this.courses = courses;
+        this.listener = listener;
+    }
+
+    public interface OnCourseClickListener {
+        void onCourseClick(CourseResponse course);
     }
 
     @NonNull
@@ -30,7 +36,7 @@ public class DashboardCoursesAdapter extends RecyclerView.Adapter<DashboardCours
         CourseResponse course = courses.get(position);
 
         holder.tvCourseTitle.setText(course.getTitle());
-        holder.tvCourseCategory.setText(course.getCategoryName() != null ? "IT · " + course.getCategoryName() : "IT");
+        holder.tvCourseCategory.setText(course.getCategoryName() != null ? "IT · " + course.getCategoryName() : "IT · Базовый");
 
         // Парсинг даты для бейджа (если startDate в формате YYYY-MM-DD)
         if (course.getStartDate() != null && course.getStartDate().length() >= 10) {
@@ -38,6 +44,12 @@ public class DashboardCoursesAdapter extends RecyclerView.Adapter<DashboardCours
             // Простейшее форматирование (можешь заменить на нормальный SimpleDateFormat)
             holder.tvCourseDate.setText(datePart);
         }
+
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onCourseClick(course);
+            }
+        });
     }
 
     @Override

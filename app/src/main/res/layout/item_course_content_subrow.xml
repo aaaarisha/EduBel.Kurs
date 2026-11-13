@@ -31,7 +31,7 @@
         android:layout_width="16dp"
         android:layout_height="16dp"
         android:layout_marginStart="12dp"
-        android:src="@drawable/ic_checkbox_unchecked_example"
+        android:src="@drawable/pause"
         app:tint="#64748B" />
 
 
@@ -74,5 +74,17 @@
         android:src="@drawable/pancil"
         app:tint="#94A3B8"
         tools:ignore="SpeakableTextPresentCheck,TouchTargetSizeCheck" />
+    <!-- Кнопка удаления (Крестик/Корзина) -->
+    <ImageView
+        android:id="@+id/ivDeleteItem"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_marginStart="12dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true"
+        android:src="@drawable/trash"
+        app:tint="#EF4444"
+        android:visibility="gone" /> <!-- Будем показывать только в режиме редактирования -->
 
 </LinearLayout>

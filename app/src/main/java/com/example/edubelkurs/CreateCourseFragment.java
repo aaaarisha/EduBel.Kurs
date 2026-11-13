@@ -60,6 +60,7 @@ public class CreateCourseFragment extends Fragment {
             clickedBtn.setTextColor(android.graphics.Color.WHITE);
             clickedBtn.setStrokeWidth(0);
 
+            // ВОТ ТУТ МЫ ЗАПИСЫВАЕМ НОВУЮ СЛОЖНОСТЬ В МАССИВ ПРИ КЛИКЕ
             selectedComplexity[0] = clickedBtn.getText().toString();
         };
 
@@ -155,9 +156,11 @@ public class CreateCourseFragment extends Fragment {
         View btnCreateCourse = view.findViewById(R.id.btnCreateCourse);
         if (btnCreateCourse != null) {
             btnCreateCourse.setOnClickListener(v -> {
+                // 1. Сначала считываем название курса из поля ввода
                 String courseName = etCourseName != null && etCourseName.getText() != null
                         ? etCourseName.getText().toString().trim() : "";
 
+                // 2. Делаем проверки
                 if (courseName.isEmpty()) {
                     android.widget.Toast.makeText(getContext(), "Введите название курса", android.widget.Toast.LENGTH_SHORT).show();
                     return;
@@ -167,16 +170,18 @@ public class CreateCourseFragment extends Fragment {
                     return;
                 }
 
+                // 3. Склеиваем даты
                 String finalStart = (selectedStartDate != null && selectedStartTime != null) ? selectedStartDate + "T" + selectedStartTime : null;
                 String finalEnd = (selectedEndDate != null && selectedEndTime != null) ? selectedEndDate + "T" + selectedEndTime : null;
 
+                // 4. Формируем запрос
                 CreateCourseRequest request = new CreateCourseRequest(
                         courseName,
-                        selectedComplexity[0],
+                        "", // description пока пустой
                         selectedTeacherId,
-                        finalStart, // Отправляем склеенную дату и время
-                        finalEnd,   // Отправляем склеенную дату и время
-                        null
+                        finalStart,
+                        finalEnd,
+                        selectedComplexity[0] // Сложность летит в правильное поле
                 );
 
                 com.example.edubelkurs.network.EduBelApi api = com.example.edubelkurs.network.ApiClient.getClient().create(com.example.edubelkurs.network.EduBelApi.class);

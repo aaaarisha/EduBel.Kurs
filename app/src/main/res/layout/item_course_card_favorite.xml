@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="24dp"
+    app:cardBackgroundColor="#FFFFFF"
+    app:cardCornerRadius="24dp"
+    app:cardElevation="0dp"
+    app:strokeColor="#E2E8F0"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Обложка курса (Верхняя часть) -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="142dp">
+
+            <!-- Заглушка/Картинка курса -->
+            <ImageView
+                android:id="@+id/ivCourseCover"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#1C2638"
+                android:scaleType="centerCrop" />
+
+            <!-- Бейдж уровня -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="#F1F5F9"
+                app:cardCornerRadius="13dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <TextView
+                    android:id="@+id/tvCourseLevelBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:paddingHorizontal="12dp"
+                    android:text="Базовый"
+                    android:textColor="#0F172A"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Иконка избранного (Закладка) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnFavorite"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="#9EFFFFFF"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <ImageView
+                    android:id="@+id/ivFavoriteIcon"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_bookmark_example"
+                    app:tint="#0F172A" />
+            </com.google.android.material.card.MaterialCardView>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Информационная часть (Нижняя) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Название курса -->
+            <TextView
+                android:id="@+id/tvCourseTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:text="Веб-разработка: HTML, CSS, JS"
+                android:textColor="#0F172A"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <!-- Строка 1: Дата, Время, Ментор -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/calendar" app:tint="#94A3B8" />
+                <TextView
+                    android:id="@+id/tvCourseDate"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="14 мая" android:textColor="#64748B" android:textSize="12sp" />
+
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:layout_marginStart="16dp" android:src="@drawable/clock" app:tint="#94A3B8" />
+                <TextView
+                    android:id="@+id/tvCourseTime"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="18:00" android:textColor="#64748B" android:textSize="12sp" />
+
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:layout_marginStart="16dp" android:src="@drawable/ic_staff_example" app:tint="#94A3B8" />
+                <TextView
+                    android:id="@+id/tvCourseTeacher"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="Е. Петрова" android:textColor="#64748B" android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- Строка 2: Участники, Организация -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_staff_example" app:tint="#94A3B8" />
+                <TextView
+                    android:id="@+id/tvCourseStudents"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="1 240" android:textColor="#64748B" android:textSize="12sp" />
+
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:layout_marginStart="16dp" android:src="@drawable/ic_building" app:tint="#94A3B8" />
+                <TextView
+                    android:id="@+id/tvCourseOrganization"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="Digital Academy" android:textColor="#64748B" android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- Кнопка действия -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnCourseAction"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="20dp"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardBackgroundColor="#2563EB"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+
+                <TextView
+                    android:id="@+id/tvCourseActionLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="Записаться"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -6,6 +6,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -32,7 +33,10 @@ public class ScheduleFragment extends Fragment {
     private TextView tvSelectedDay, tvMonthYear;
     private CalendarAdapter calendarAdapter;
     private List<ScheduleResponse> allSchedules = new ArrayList<>();
+
     private String orgId;
+    private String currentUserId;
+    private String currentUserMode = "student";
     private Calendar currentDateSelected = Calendar.getInstance();
 
     @Nullable
@@ -45,43 +49,63 @@ public class ScheduleFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        orgId = requireActivity().getSharedPreferences("AppPrefs", Context.MODE_PRIVATE).getString("orgId", null);
+        android.content.SharedPreferences prefs = requireActivity().getSharedPreferences("AppPrefs", Context.MODE_PRIVATE);
+        orgId = prefs.getString("orgId", null);
+        currentUserId = prefs.getString("userId", prefs.getString("id", ""));
+
+        // 1. ОПРЕДЕЛЯЕМ РОЛЬ ПО НАЗВАНИЮ АКТИВНОСТИ (ЖЕЛЕЗОБЕТОННО)
+        String activityName = requireActivity().getClass().getSimpleName().toLowerCase();
+
+        if (activityName.contains("student")) {
+            currentUserMode = "student";
+        } else if (activityName.contains("admin")) {
+            currentUserMode = "local_admin";
+        } else {
+            currentUserMode = "teacher";
+        }
+
+        // Всплывашка, чтобы ты сразу видел, кем тебя определило
+        Toast.makeText(getContext(), "Режим: " + currentUserMode, Toast.LENGTH_SHORT).show();
+
         tvSelectedDay = view.findViewById(R.id.tvSelectedDay);
         tvMonthYear = view.findViewById(R.id.tvMonthYear);
         rvCalendarDays = view.findViewById(R.id.rvCalendarDays);
         rvScheduleList = view.findViewById(R.id.rvScheduleList);
         rvScheduleList.setLayoutManager(new LinearLayoutManager(getContext()));
 
-        view.findViewById(R.id.fabAddLesson).setOnClickListener(v ->
-                new DialogAddEventFragment().show(getChildFragmentManager(), "AddEventDialog")
-        );
+        // 2. ПОКАЗЫВАЕМ ПЛЮС ТОЛЬКО ЛОКАЛЬНОМУ АДМИНУ
+        View fabAddLesson = view.findViewById(R.id.fabAddLesson);
+        if (fabAddLesson != null) {
+            if ("local_admin".equals(currentUserMode)) {
+                fabAddLesson.setVisibility(View.VISIBLE);
+                fabAddLesson.setOnClickListener(v ->
+                        new DialogAddEventFragment().show(getChildFragmentManager(), "AddEventDialog")
+                );
+            } else {
+                fabAddLesson.setVisibility(View.GONE);
+            }
+        }
 
         view.findViewById(R.id.btnCalendar).setOnClickListener(v -> showDatePicker());
-
         setupCalendar();
-        if (orgId != null) loadSchedules();
+
+        loadSchedules();
 
         getChildFragmentManager().setFragmentResultListener("schedule_updated", getViewLifecycleOwner(), (requestKey, result) -> {
-            if (orgId != null) loadSchedules();
+            loadSchedules();
         });
-
     }
 
     private void setupCalendar() {
         List<Calendar> daysList = new ArrayList<>();
         Calendar current = Calendar.getInstance();
-
-        // Автоматическая генерация 90 дней вперед (Java сама меняет месяцы и года)
         for (int i = 0; i < 90; i++) {
             daysList.add((Calendar) current.clone());
             current.add(Calendar.DAY_OF_YEAR, 1);
         }
-
         rvCalendarDays.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
         calendarAdapter = new CalendarAdapter(daysList, this::onDaySelected);
         rvCalendarDays.setAdapter(calendarAdapter);
-
-        // Применяем сегодняшнюю дату при загрузке
         onDaySelected(daysList.get(0));
     }
 
@@ -98,17 +122,50 @@ public class ScheduleFragment extends Fragment {
 
     private void loadSchedules() {
         EduBelApi api = ApiClient.getClient().create(EduBelApi.class);
-        api.getSchedules(orgId).enqueue(new Callback<List<ScheduleResponse>>() {
-            @Override
-            public void onResponse(Call<List<ScheduleResponse>> call, Response<List<ScheduleResponse>> response) {
-                if (response.isSuccessful() && response.body() != null) {
-                    allSchedules = response.body();
-                    filterSchedules();
+
+        if ("local_admin".equals(currentUserMode)) {
+            // Локальный админ грузит расписание своей школы
+            if (orgId == null || orgId.isEmpty()) return;
+            api.getSchedules(orgId).enqueue(new Callback<List<ScheduleResponse>>() {
+                @Override
+                public void onResponse(Call<List<ScheduleResponse>> call, Response<List<ScheduleResponse>> response) {
+                    if (response.isSuccessful() && response.body() != null) {
+                        allSchedules = response.body();
+                        filterSchedules();
+                    }
                 }
-            }
-            @Override
-            public void onFailure(Call<List<ScheduleResponse>> call, Throwable t) {}
-        });
+                @Override
+                public void onFailure(Call<List<ScheduleResponse>> call, Throwable t) {}
+            });
+        } else if ("teacher".equals(currentUserMode)) {
+            // Преподаватель грузит личное расписание
+            if (currentUserId == null || currentUserId.isEmpty()) return;
+            api.getUserSchedules(currentUserId).enqueue(new Callback<List<ScheduleResponse>>() {
+                @Override
+                public void onResponse(Call<List<ScheduleResponse>> call, Response<List<ScheduleResponse>> response) {
+                    if (response.isSuccessful() && response.body() != null) {
+                        allSchedules = response.body();
+                        filterSchedules();
+                    }
+                }
+                @Override
+                public void onFailure(Call<List<ScheduleResponse>> call, Throwable t) {}
+            });
+        } else {
+            // СТУДЕНТ грузит только свои вебинары через новый эндпоинт
+            if (currentUserId == null || currentUserId.isEmpty()) return;
+            api.getStudentAllSchedules(currentUserId).enqueue(new Callback<List<ScheduleResponse>>() {
+                @Override
+                public void onResponse(Call<List<ScheduleResponse>> call, Response<List<ScheduleResponse>> response) {
+                    if (response.isSuccessful() && response.body() != null) {
+                        allSchedules = response.body();
+                        filterSchedules();
+                    }
+                }
+                @Override
+                public void onFailure(Call<List<ScheduleResponse>> call, Throwable t) {}
+            });
+        }
     }
 
     private void filterSchedules() {
@@ -116,14 +173,15 @@ public class ScheduleFragment extends Fragment {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
         String targetDate = sdf.format(currentDateSelected.getTime());
 
+        // Сервер уже отдал только нужные занятия, нам остается отфильтровать их по дате
         for (ScheduleResponse event : allSchedules) {
             if (event.getStartTime() != null && event.getStartTime().startsWith(targetDate)) {
                 filteredList.add(event);
             }
         }
 
-        // Подключаем наш новый адаптер
-        com.example.edubelkurs.adapters.ScheduleAdapter adapter = new com.example.edubelkurs.adapters.ScheduleAdapter(filteredList, new com.example.edubelkurs.adapters.ScheduleAdapter.OnScheduleActionListener() {
+        com.example.edubelkurs.adapters.ScheduleAdapter adapter = new com.example.edubelkurs.adapters.ScheduleAdapter(
+                filteredList, currentUserMode, new com.example.edubelkurs.adapters.ScheduleAdapter.OnScheduleActionListener() {
 
             @Override
             public void onEditClick(ScheduleResponse schedule) {
@@ -131,8 +189,8 @@ public class ScheduleFragment extends Fragment {
                 Bundle args = new Bundle();
                 args.putString("scheduleId", schedule.getId());
                 args.putString("title", schedule.getLessonTitle());
-                args.putString("courseId", schedule.getId()); // Убедись, что геттеры существуют в модели
-                args.putString("teacherId", schedule.getId());
+                args.putString("courseId", schedule.getCourseId());
+                args.putString("teacherId", schedule.getTeacherId());
                 args.putString("courseTitle", schedule.getCourseTitle());
                 args.putString("teacherName", schedule.getTeacherName());
                 args.putString("startTime", schedule.getStartTime());
@@ -145,21 +203,17 @@ public class ScheduleFragment extends Fragment {
 
             @Override
             public void onDeleteClick(ScheduleResponse schedule) {
-                // Вызываем удаление на сервере
                 EduBelApi api = ApiClient.getClient().create(EduBelApi.class);
                 api.deleteSchedule(orgId, schedule.getId()).enqueue(new Callback<java.util.Map<String, String>>() {
                     @Override
                     public void onResponse(Call<java.util.Map<String, String>> call, Response<java.util.Map<String, String>> response) {
                         if (response.isSuccessful()) {
-                            android.widget.Toast.makeText(getContext(), "Занятие удалено", android.widget.Toast.LENGTH_SHORT).show();
-                            loadSchedules(); // Перезагружаем список
+                            Toast.makeText(getContext(), "Занятие удалено", Toast.LENGTH_SHORT).show();
+                            loadSchedules();
                         }
                     }
-
                     @Override
-                    public void onFailure(Call<java.util.Map<String, String>> call, Throwable t) {
-                        android.widget.Toast.makeText(getContext(), "Ошибка удаления", android.widget.Toast.LENGTH_SHORT).show();
-                    }
+                    public void onFailure(Call<java.util.Map<String, String>> call, Throwable t) {}
                 });
             }
         });
@@ -174,39 +228,29 @@ public class ScheduleFragment extends Fragment {
 
     private void showDatePicker() {
         Calendar current = currentDateSelected != null ? currentDateSelected : Calendar.getInstance();
-
         android.app.DatePickerDialog datePickerDialog = new android.app.DatePickerDialog(
                 getContext(),
                 (view, year, month, dayOfMonth) -> {
                     Calendar selectedDate = Calendar.getInstance();
                     selectedDate.set(year, month, dayOfMonth, 0, 0, 0);
                     selectedDate.set(Calendar.MILLISECOND, 0);
-
-                    // Ищем индекс выбранной даты в адаптере
                     int targetPosition = calendarAdapter.getPositionForDate(selectedDate);
-
                     if (targetPosition != -1) {
-                        // Дата найдена в нашем сгенерированном диапазоне (90 дней)
                         rvCalendarDays.smoothScrollToPosition(targetPosition);
                         calendarAdapter.setSelectedPosition(targetPosition);
                         onDaySelected(selectedDate);
-                    } else {
-                        android.widget.Toast.makeText(getContext(), "Выбранная дата вне доступного диапазона", android.widget.Toast.LENGTH_SHORT).show();
                     }
                 },
-                current.get(Calendar.YEAR),
-                current.get(Calendar.MONTH),
-                current.get(Calendar.DAY_OF_MONTH)
+                current.get(Calendar.YEAR), current.get(Calendar.MONTH), current.get(Calendar.DAY_OF_MONTH)
         );
-
-        // Ограничиваем выбор дат: от сегодня и на 90 дней вперед
-        datePickerDialog.getDatePicker().setMinDate(System.currentTimeMillis() - 1000); // Сегодня
-
+        datePickerDialog.getDatePicker().setMinDate(System.currentTimeMillis() - 1000);
         Calendar maxDate = Calendar.getInstance();
         maxDate.add(Calendar.DAY_OF_YEAR, 89);
-        datePickerDialog.getDatePicker().setMaxDate(maxDate.getTimeInMillis()); // +89 дней
-
+        datePickerDialog.getDatePicker().setMaxDate(maxDate.getTimeInMillis());
         datePickerDialog.show();
     }
 
+
+
 }
+

@@ -292,7 +292,9 @@ public class LocalAdminDashboardFragment extends Fragment {
                     androidx.recyclerview.widget.RecyclerView rvLatestCourses = getView().findViewById(R.id.rvLatestCourses);
                     if (rvLatestCourses != null) {
                         // Используем наш НОВЫЙ адаптер для дашборда!
-                        com.example.edubelkurs.adapters.DashboardCoursesAdapter adapter = new com.example.edubelkurs.adapters.DashboardCoursesAdapter(latestCourses);
+                        com.example.edubelkurs.adapters.DashboardCoursesAdapter adapter = new com.example.edubelkurs.adapters.DashboardCoursesAdapter(latestCourses, course -> {
+                            // В будущем здесь можно прописать переход на экран курса для админа
+                        });
                         rvLatestCourses.setAdapter(adapter);
                     }
                 }

@@ -104,8 +104,28 @@ public class LocalAdmFirstScreenFragment extends Fragment {
     }
 
     private void goToDashboard() {
+        // Если мы пришли сюда из шторки (есть история экранов), просто закрываем этот экран
+        if (requireActivity().getSupportFragmentManager().getBackStackEntryCount() > 0) {
+            requireActivity().getSupportFragmentManager().popBackStack();
+            return;
+        }
+
+        // Если это первый вход после логина, проверяем роль и кидаем на нужный дашборд
+        android.content.SharedPreferences prefs = requireActivity().getSharedPreferences("AppPrefs", android.content.Context.MODE_PRIVATE);
+        String uiMode = prefs.getString("ui_mode", "student");
+
+        androidx.fragment.app.Fragment targetFragment;
+        if ("teacher".equals(uiMode)) {
+            targetFragment = new TeacherDashboardFragment();
+        } else {
+            targetFragment = new LocalAdminDashboardFragment();
+        }
+
         requireActivity().getSupportFragmentManager().beginTransaction()
-                .replace(R.id.fragmentContainer, new LocalAdminDashboardFragment())
+                .replace(R.id.fragmentContainer, targetFragment)
                 .commit();
     }
+
+
+
 }

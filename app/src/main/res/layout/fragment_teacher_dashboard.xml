@@ -7,6 +7,7 @@
     android:layout_height="match_parent"
     android:background="#F8FAFC"
     android:fillViewport="true"
+    android:paddingBottom="100dp"
     android:clipToPadding="false">
 
     <LinearLayout
@@ -15,7 +16,6 @@
         android:orientation="vertical"
         android:paddingTop="35dp">
 
-        <!-- Шапка: Аватар, Имя, Бейдж и Колокольчик -->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -29,21 +29,22 @@
                 app:cardCornerRadius="24dp"
                 app:cardElevation="0dp"
                 app:strokeWidth="0dp"
-                app:strokeColor="@android:color/transparent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
                 <TextView
+                    android:id="@+id/tvInitials"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:text="ИС"
+                    android:text="--"
                     android:textColor="#2563EB"
                     android:textSize="16sp"
                     android:textStyle="bold" />
             </com.google.android.material.card.MaterialCardView>
 
             <LinearLayout
+                android:id="@+id/nameContainer"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
@@ -52,23 +53,43 @@
                 app:layout_constraintStart_toEndOf="@id/avatarCard"
                 app:layout_constraintTop_toTopOf="@id/avatarCard">
 
-                <TextView
+                <!-- Кликабельный выбор организации -->
+                <LinearLayout
+                    android:id="@+id/llOrgSelector"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Среда, 14 января"
-                    android:textColor="#64748B"
-                    android:textSize="12sp" />
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <TextView
+                        android:id="@+id/tvCurrentOrg"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Загрузка..."
+                        android:textColor="#64748B"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:text="▼"
+                        android:textColor="#64748B"
+                        android:textSize="8sp" />
+                </LinearLayout>
 
                 <TextView
+                    android:id="@+id/tvUserName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Игорь Савицкий"
+                    android:text="Загрузка..."
                     android:textColor="#0F172A"
                     android:textSize="18sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Исправленный бейдж преподавателя без фантомных рамок -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -77,9 +98,8 @@
                 app:cardCornerRadius="12dp"
                 app:cardElevation="0dp"
                 app:strokeWidth="0dp"
-                app:strokeColor="@android:color/transparent"
-                app:layout_constraintStart_toStartOf="@id/avatarCard"
-                app:layout_constraintTop_toBottomOf="@id/avatarCard">
+                app:layout_constraintStart_toStartOf="@id/nameContainer"
+                app:layout_constraintTop_toBottomOf="@id/nameContainer">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -93,7 +113,6 @@
                     android:textStyle="bold" />
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Кнопка уведомлений (с рамкой по дизайну) -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="44dp"
                 android:layout_height="44dp"
@@ -122,8 +141,7 @@
             android:layout_marginTop="24dp"
             app:cardCornerRadius="24dp"
             app:cardElevation="12dp"
-            app:strokeWidth="0dp"
-            app:strokeColor="@android:color/transparent">
+            app:strokeWidth="0dp">
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
@@ -136,7 +154,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:letterSpacing="0.2"
-                    android:text="БЛИЖАЙШИЙ КУРС"
+                    android:text="БЛИЖАЙШИЙ ВЕБИНАР"
                     android:textColor="#B3FFFFFF"
                     android:textSize="10sp"
                     android:textStyle="bold"
@@ -148,7 +166,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Основы JS · каб. 214"
+                    android:text="Нет ближайших занятий"
                     android:textColor="#FFFFFF"
                     android:textSize="24sp"
                     android:textStyle="bold"
@@ -156,15 +174,14 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tvNextCourseLabel" />
 
-                <!-- Исправленный таймер без атрибутов showDividers -->
                 <LinearLayout
+                    android:id="@+id/llTimerContainer"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent">
 
-                    <!-- Часы -->
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="64dp"
                         android:layout_height="64dp"
@@ -172,7 +189,6 @@
                         app:cardBackgroundColor="#4DFFFFFF"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="0dp"
-                        app:strokeColor="@android:color/transparent"
                         app:strokeWidth="0dp">
 
                         <LinearLayout
@@ -182,6 +198,7 @@
                             android:orientation="vertical">
 
                             <TextView
+                                android:id="@+id/tvTimerHours"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="00"
@@ -190,6 +207,7 @@
                                 android:textStyle="bold" />
 
                             <TextView
+                                android:id="@+id/tvTimerLabel1"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="ЧАС"
@@ -199,7 +217,6 @@
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
-                    <!-- Минуты -->
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="64dp"
                         android:layout_height="64dp"
@@ -207,7 +224,6 @@
                         app:cardBackgroundColor="#4DFFFFFF"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="0dp"
-                        app:strokeColor="@android:color/transparent"
                         app:strokeWidth="0dp">
 
                         <LinearLayout
@@ -217,14 +233,16 @@
                             android:orientation="vertical">
 
                             <TextView
+                                android:id="@+id/tvTimerMinutes"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="18"
+                                android:text="00"
                                 android:textColor="#FFFFFF"
                                 android:textSize="24sp"
                                 android:textStyle="bold" />
 
                             <TextView
+                                android:id="@+id/tvTimerLabel2"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="МИН"
@@ -234,14 +252,12 @@
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
-                    <!-- Секунды -->
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="64dp"
                         android:layout_height="64dp"
                         app:cardBackgroundColor="#4DFFFFFF"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="0dp"
-                        app:strokeColor="@android:color/transparent"
                         app:strokeWidth="0dp">
 
                         <LinearLayout
@@ -251,14 +267,16 @@
                             android:orientation="vertical">
 
                             <TextView
+                                android:id="@+id/tvTimerSeconds"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="42"
+                                android:text="00"
                                 android:textColor="#FFFFFF"
                                 android:textSize="24sp"
                                 android:textStyle="bold" />
 
                             <TextView
+                                android:id="@+id/tvTimerLabel3"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="СЕК"
@@ -281,7 +299,7 @@
             android:orientation="horizontal"
             android:weightSum="2">
 
-            <!-- Курсов сегодня -->
+            <!-- Вебинаров сегодня -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="0dp"
                 android:layout_height="90dp"
@@ -302,17 +320,18 @@
                         android:id="@+id/tvLabelToday"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Курсов сегодня"
+                        android:text="Вебинаров сегодня"
                         android:textColor="#64748B"
                         android:textSize="12sp"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
                     <TextView
+                        android:id="@+id/tvWebinarsTodayCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="5"
+                        android:text="0"
                         android:textColor="#0F172A"
                         android:textSize="28sp"
                         android:textStyle="bold"
@@ -327,7 +346,6 @@
                         app:cardCornerRadius="22dp"
                         app:cardElevation="0dp"
                         app:strokeWidth="0dp"
-                        app:strokeColor="@android:color/transparent"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent">
@@ -336,7 +354,7 @@
                             android:layout_width="22dp"
                             android:layout_height="22dp"
                             android:layout_gravity="center"
-                            android:src="@drawable/ic_calendar"
+                            android:src="@drawable/schedule"
                             app:tint="#16A34A" />
                     </com.google.android.material.card.MaterialCardView>
 
@@ -371,10 +389,11 @@
                         app:layout_constraintTop_toTopOf="parent" />
 
                     <TextView
+                        android:id="@+id/tvActiveCoursesCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="4"
+                        android:text="0"
                         android:textColor="#0F172A"
                         android:textSize="28sp"
                         android:textStyle="bold"
@@ -389,7 +408,6 @@
                         app:cardCornerRadius="22dp"
                         app:cardElevation="0dp"
                         app:strokeWidth="0dp"
-                        app:strokeColor="@android:color/transparent"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent">
@@ -425,6 +443,7 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/tvViewAllMyCourses"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Все"
@@ -433,7 +452,6 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Горизонтальный список курсов -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvMyLatestCourses"
             android:layout_width="match_parent"
@@ -443,6 +461,7 @@
             android:clipToPadding="false"
             android:orientation="horizontal"
             android:paddingHorizontal="24dp"
+            android:paddingBottom="100dp"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:listitem="@layout/item_local_course_card" />
 

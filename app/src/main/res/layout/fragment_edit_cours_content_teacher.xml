@@ -87,7 +87,9 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
+                    <!-- ДОБАВЛЕН ID tabContentText -->
                     <TextView
+                        android:id="@+id/tabContentText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Контент"
@@ -95,7 +97,9 @@
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
+                    <!-- ДОБАВЛЕН ID tabContentLine -->
                     <View
+                        android:id="@+id/tabContentLine"
                         android:layout_width="match_parent"
                         android:layout_height="2dp"
                         android:layout_marginTop="6dp"
@@ -142,15 +146,31 @@
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
-                    <!-- Стандартный переключатель -->
-                    <com.google.android.material.switchmaterial.SwitchMaterial
+                    <com.google.android.material.card.MaterialCardView
                         android:id="@+id/switchEditMode"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:checked="true"
+                        android:layout_width="40dp"
+                        android:layout_height="24dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:cardBackgroundColor="#2563EB"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="0dp"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/switchThumbMode"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:layout_gravity="center_vertical|end"
+                            android:layout_marginEnd="3dp"
+                            app:cardBackgroundColor="#FFFFFF"
+                            app:cardCornerRadius="9dp"
+                            app:cardElevation="0dp"
+                            app:strokeWidth="0dp" />
+                    </com.google.android.material.card.MaterialCardView>
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -205,6 +225,36 @@
                 app:layout_constraintTop_toBottomOf="@id/cardDescription"
                 tools:itemCount="4"
                 tools:listitem="@layout/item_teacher_module_edit" />
+
+            <!-- ===================== ВКЛАДКА "УЧАСТНИКИ" ===================== -->
+            <LinearLayout
+                android:id="@+id/layoutParticipantsContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginHorizontal="24dp"
+                android:layout_marginTop="24dp"
+                android:visibility="gone"
+                app:layout_constraintTop_toBottomOf="@id/layoutTabs">
+
+                <TextView
+                    android:id="@+id/tvParticipantsCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Записано: 0 студентов"
+                    android:textColor="#64748B"
+                    android:textSize="14sp"
+                    android:layout_marginBottom="16dp" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvParticipants"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    tools:listitem="@layout/item_user_cours_card" />
+
+            </LinearLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>

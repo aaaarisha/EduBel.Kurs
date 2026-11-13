@@ -156,8 +156,8 @@ public class LoginActivity extends AppCompatActivity {
                     } else {
                         // По умолчанию для uiMode = "student"
                         Toast.makeText(LoginActivity.this, "Загружаем UI Студента...", Toast.LENGTH_SHORT).show();
-                        // startActivity(new Intent(LoginActivity.this, StudentDashboardActivity.class));
-                        // finish();
+                        startActivity(new Intent(LoginActivity.this, StudentHomeActivity.class));
+                        finish();
                     }
                 }
             }

@@ -40,7 +40,7 @@ public class LocalCoursesAdapter extends RecyclerView.Adapter<LocalCoursesAdapte
         holder.tvCourseTitle.setText(course.getTitle());
         holder.tvDate.setText(course.getStartDate() != null ? course.getStartDate() : "Дата не указана");
         holder.tvTeacherName.setText(course.getTeacherName() != null ? course.getTeacherName() : "Не назначен");
-        holder.tvCategory.setText(course.getCategoryName() != null ? course.getCategoryName() : "Базовый");
+        holder.tvCategory.setText(course.getCategoryName() != null ? "IT · " + course.getCategoryName() : "IT · Базовый");
         holder.tvUsersCount.setText(String.valueOf(course.getStudentsCount()));
         holder.tvOrgName.setText(orgName != null ? orgName : "Организация");
 
